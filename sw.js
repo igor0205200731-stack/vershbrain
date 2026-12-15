@@ -1,6 +1,6 @@
 // Офлайн-кэш: после первого открытия игра работает без интернета.
 // Поменял игру и выложил заново — увеличь номер версии ниже, чтобы телефоны обновились.
-const VERSION = 'vershbrain-v1';
+const VERSION = 'vershbrain-v2';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
