@@ -121,15 +121,29 @@ button{font-family:inherit;font-weight:900;cursor:pointer;border:0;color:inherit
 .dot{position:absolute;top:2px;right:26%;width:12px;height:12px;background:var(--red);border-radius:50%;border:2px solid #0f3c9c}
 
 /* ---------- карта ---------- */
-.mapScroll{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;scrollbar-width:none}
+.mapScroll{flex:1;overflow-y:auto;overflow-x:hidden;position:relative;scrollbar-width:none;background:#2f6650}
 .mapScroll::-webkit-scrollbar{display:none}
 .mapInner{position:relative;width:100%}
 .mapInner>*{position:absolute}
-.block{left:0;width:100%}
-.decor{pointer-events:none;opacity:.38;filter:saturate(1.2)}
-.banner{left:50%;transform:translateX(-50%);z-index:2;text-align:center;white-space:nowrap;pointer-events:none}
-.banner .rib{display:inline-block;background:linear-gradient(180deg,#fff,#eaf4ff);color:var(--navy);padding:9px 24px;border-radius:16px;font-size:18px;box-shadow:0 5px 0 rgba(0,0,0,.2),0 0 0 4px rgba(255,255,255,.55)}
-.banner .sub{margin-top:8px;font-size:13px;color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35)}
+.board{left:0;width:100%;overflow:hidden}
+.board::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 18% 12%,rgba(255,255,255,.1),transparent 42%),radial-gradient(ellipse at 82% 58%,rgba(255,255,255,.08),transparent 46%),radial-gradient(ellipse at 40% 92%,rgba(255,255,255,.06),transparent 40%)}
+.board::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.3;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .7 -.2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.smudge{position:absolute;border-radius:50%;background:rgba(255,255,255,.07);filter:blur(10px);pointer-events:none}
+.chalk{position:absolute;pointer-events:none;opacity:.88;filter:drop-shadow(0 0 2px rgba(255,255,255,.35))}
+.chalk.txt{opacity:.75}
+.road{left:0;pointer-events:none;z-index:1}
+.ledge{left:0;width:100%;height:26px;z-index:2;background:linear-gradient(180deg,#d9a367,#a56d35 60%,#7a4c20);box-shadow:0 -4px 8px rgba(0,0,0,.35),0 4px 6px rgba(0,0,0,.3);display:flex;align-items:center;padding-left:26px;gap:14px;pointer-events:none}
+.ledge i{width:30px;height:9px;border-radius:5px;background:#fff;transform:rotate(-4deg);box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.ledge i:nth-child(2){background:#ffd24d;width:24px;transform:rotate(3deg)}
+.ledge i:nth-child(3){background:#ff9aa8;width:20px}
+.ledge b{margin-left:auto;margin-right:22px;width:50px;height:20px;border-radius:5px;background:linear-gradient(180deg,#3a4a8a 0 38%,#e9d9a8 38%);box-shadow:0 3px 0 rgba(0,0,0,.3)}
+.frame{top:0;bottom:0;width:9px;z-index:6;pointer-events:none;background:linear-gradient(90deg,#8d5827,#d39a5c 45%,#a46a33)}
+.frame.l{left:0}.frame.r{right:0;transform:scaleX(-1)}
+.banner{left:50%;transform:translateX(-50%);z-index:2;text-align:center;white-space:nowrap;pointer-events:none;font-family:"Comic Sans MS","Chalkboard SE","Marker Felt",cursive}
+.banner .rib{display:inline-block;color:#fff;padding:8px 22px;border:3px dashed rgba(255,255,255,.8);border-radius:14px;background:rgba(0,0,0,.2);font-size:19px;text-shadow:0 0 6px rgba(255,255,255,.4)}
+.banner .sub{margin-top:8px;font-size:13px;color:rgba(255,255,255,.8);text-shadow:0 0 5px rgba(255,255,255,.3)}
 .node{transform:translate(-50%,-50%);width:58px;height:58px;border-radius:50%;font-size:22px;color:#fff;z-index:3;
   background:linear-gradient(180deg,#d3dbea,#9aa7c0);box-shadow:0 5px 0 #6c7a99,0 8px 10px rgba(0,0,0,.25);display:grid;place-items:center;border:3px solid #fff}
 .node.done{background:linear-gradient(180deg,#7be86a,#2fb63b);box-shadow:0 5px 0 #1f8a2b,0 8px 10px rgba(0,0,0,.25)}
@@ -362,7 +376,7 @@ button{font-family:inherit;font-weight:900;cursor:pointer;border:0;color:inherit
       <div class="loading"><span>Загрузка…</span><div class="lbar"><i></i></div></div>
       <button class="btn big" id="playBtn">▶ Играть</button>
     </div>
-    <div class="credit">Создатель игры — <b id="creditName"></b><br>100 уровней · без рекламы</div>
+    <div class="credit">Создатель игры — <b id="creditName"></b><br>1000 уровней · без рекламы</div>
   </section>
 
   <!-- ГЛАВНЫЙ ВИД: карта / мир / профиль -->
@@ -414,50 +428,78 @@ const CREATOR = 'Игорёк';
 
 /* ---------- Слова: 10 миров по 10 уровней ---------- */
 //WORDS-START
-const WORLDS = [
- {name:'Остров Зверей', theme:'Животные', emoji:'🐾', color:'#7ddc6a', deco:['🐘','🦒','🦁','🐼','🦜','🐢','🐬','🦓'],
+const THEMES = [
+ {name:'Остров Зверей', theme:'Животные', emoji:'🐾', color:'#2f6650', deco:['🐘','🦒','🦁','🐼','🦜','🐢','🐬','🦓'],
   words:'кот кит лев жук рысь сова утка коза крот волк лиса заяц слон тигр краб лось кабан олень зебра жираф сокол бобр ворона корова собака кролик лошадь дельфин пингвин попугай медведь бегемот'},
- {name:'Вкусная Долина', theme:'Еда', emoji:'🍎', color:'#ffb35c', deco:['🍕','🍓','🍰','🥕','🍇','🥐','🍉','🍪'],
+ {name:'Вкусная Долина', theme:'Еда', emoji:'🍎', color:'#5a3d2b', deco:['🍕','🍓','🍰','🥕','🍇','🥐','🍉','🍪'],
   words:'хлеб сыр суп чай сок мед рис соль мясо рыба каша торт борщ яйцо пицца пирог салат масло груша банан лимон арбуз молоко яблоко малина творог блины сметана огурец помидор макароны шоколад печенье пельмени клубника мороженое картофель'},
- {name:'Зелёный Лес', theme:'Природа', emoji:'🌲', color:'#4fcf9c', deco:['🌲','🌸','🍄','🦋','🌻','🍂','🌈','🐝'],
+ {name:'Зелёный Лес', theme:'Природа', emoji:'🌲', color:'#2a5a3a', deco:['🌲','🌸','🍄','🦋','🌻','🍂','🌈','🐝'],
   words:'лес гора река море лужа поле луг роса снег ива дуб ель озеро дождь ветер туман гроза ручей берег холм тропа сосна береза радуга молния облако остров долина болото тундра пещера вулкан закат рассвет водопад пустыня джунгли ромашка одуванчик подснежник колокольчик'},
- {name:'Большой Город', theme:'Город', emoji:'🏙️', color:'#7aa7ff', deco:['🏢','🚕','🚌','🌉','🏛️','🚦','🚋','⛲'],
+ {name:'Большой Город', theme:'Город', emoji:'🏙️', color:'#2b4a6e', deco:['🏢','🚕','🚌','🌉','🏛️','🚦','🚋','⛲'],
   words:'метро парк сквер улица площадь театр музей школа больница аптека магазин рынок вокзал аэропорт светофор фонтан памятник бульвар проспект переулок трамвай автобус троллейбус такси перекресток тротуар подъезд этаж крыша башня почта цирк стадион библиотека гостиница ресторан пекарня набережная небоскреб зоопарк'},
- {name:'Город Мастеров', theme:'Профессии', emoji:'👷', color:'#c58bff', deco:['👩‍🚒','👨‍🍳','👩‍🔬','👨‍✈️','🖌️','👩‍⚕️','🔧','🎓'],
+ {name:'Город Мастеров', theme:'Профессии', emoji:'👷', color:'#4a3a63', deco:['👩‍🚒','👨‍🍳','👩‍🔬','👨‍✈️','🖌️','👩‍⚕️','🔧','🎓'],
   words:'врач повар пилот учитель водитель строитель пожарный полицейский художник музыкант инженер юрист шофер плотник слесарь сантехник электрик программист журналист архитектор дизайнер фермер продавец кассир бухгалтер переводчик актер режиссер писатель поэт ученый химик физик биолог геолог историк философ математик космонавт моряк капитан спасатель парикмахер портной пекарь садовник летчик хирург стоматолог ветеринар'},
- {name:'Большая Арена', theme:'Спорт', emoji:'⚽', color:'#ff7f7f', deco:['⚽','🏀','🏆','🎾','🏊','🥇','🏒','🚴'],
+ {name:'Большая Арена', theme:'Спорт', emoji:'⚽', color:'#6b2f35', deco:['⚽','🏀','🏆','🎾','🏊','🥇','🏒','🚴'],
   words:'футбол хоккей теннис бокс плавание гимнастика борьба волейбол баскетбол шахматы лыжи коньки биатлон гольф регби прыжки штанга гантели турник ворота шайба клюшка ракетка сетка судья тренер финиш старт рекорд медаль кубок чемпион олимпиада разминка марафон эстафета фехтование каратэ дзюдо самбо велосипед серфинг сноуборд парашют триатлон ватерполо акробатика трамплин слалом фристайл скалолазание'},
- {name:'Уютный Дом', theme:'Дом и быт', emoji:'🏠', color:'#ffd35c', deco:['🛋️','🌵','🕯️','🧸','🖼️','☕','🛏️','🧺'],
+ {name:'Уютный Дом', theme:'Дом и быт', emoji:'🏠', color:'#5b4a2a', deco:['🛋️','🌵','🕯️','🧸','🖼️','☕','🛏️','🧺'],
   words:'диван кресло кровать лампа дверь замок ковер штора зеркало подушка одеяло холодильник плита чайник кастрюля сковорода тарелка ложка вилка чашка стакан полка тумбочка комод вешалка утюг пылесос телевизор микроволновка тостер миксер блендер посуда мебель балкон коридор прихожая гостиная спальня кухня ванная подвал чердак веранда камин люстра торшер будильник раковина смеситель полотенце щетка расческа'},
- {name:'Звёздный Космос', theme:'Космос и наука', emoji:'🚀', color:'#4a4fb8', deco:['🌕','🌙','⭐','🛰️','☄️','👽','🔭','🌌'],
+ {name:'Звёздный Космос', theme:'Космос и наука', emoji:'🚀', color:'#1f2352', deco:['🌕','🌙','⭐','🛰️','☄️','👽','🔭','🌌'],
   words:'звезда планета солнце комета галактика ракета спутник орбита метеор астероид телескоп вселенная невесомость скафандр венера юпитер сатурн нептун меркурий плутон молекула электрон протон химия физика биология математика геометрия алгебра астрономия география геология ботаника зоология экология генетика микроскоп лаборатория эксперимент формула гипотеза теория открытие изобретение энергия гравитация магнит плазма лазер квазар пульсар созвездие затмение туманность обсерватория космодром'},
- {name:'Страна Путешествий', theme:'Путешествия', emoji:'✈️', color:'#4ac8ff', deco:['✈️','🧳','🗺️','🏝️','⛵','🗽','🏔️','🚂'],
+ {name:'Страна Путешествий', theme:'Путешествия', emoji:'✈️', color:'#1f5a6e', deco:['✈️','🧳','🗺️','🏝️','⛵','🗽','🏔️','🚂'],
   words:'чемодан паспорт билет самолет поезд корабль отель курорт экскурсия маршрут компас рюкзак палатка костер турист путешественник приключение багаж граница таможня хостел перелет пересадка навигатор фотоаппарат сувенир открытка океан материк континент архипелаг полуостров пролив залив лагуна гейзер каньон пирамида колизей австралия аргентина бразилия германия испания италия португалия норвегия финляндия швейцария австрия греция египет япония канада мексика индонезия таиланд вьетнам монголия казахстан узбекистан армения грузия турция исландия мадагаскар'},
- {name:'Город Искусств', theme:'Музыка и искусство', emoji:'🎨', color:'#ff8bd1', deco:['🎻','🎹','🎭','🎨','🎬','🎷','🥁','📚'],
+ {name:'Город Искусств', theme:'Музыка и искусство', emoji:'🎨', color:'#5e3355', deco:['🎻','🎹','🎭','🎨','🎬','🎷','🥁','📚'],
   words:'гитара скрипка рояль пианино барабан флейта саксофон виолончель контрабас аккордеон гармонь балалайка синтезатор симфония оркестр дирижер композитор концерт мелодия гармония партитура увертюра соната ноктюрн романс картина портрет пейзаж натюрморт скульптура акварель мольберт палитра фреска мозаика витраж орнамент архитектура галерея выставка шедевр литература поэзия повесть рассказ новелла трагедия комедия детектив фантастика кинематограф анимация фотография эстрада импровизация репертуар аплодисменты оперетта хореография мюзикл'}
 ];
+const MORE = [
+ 'пес кошка мышь крыса бык вол конь осел баран овца свинья курица петух гусь индюк голубь воробей синица снегирь дятел кукушка соловей ласточка аист журавль цапля чайка пеликан фламинго павлин страус ястреб коршун филин лебедь селезень перепел тетерев глухарь фазан белка бурундук хомяк суслик сурок енот куница соболь норка выдра хорек горностай песец шакал гиена пума ягуар гепард пантера ирбис манул косуля лань сайгак бизон буйвол як верблюд лама альпака газель мустанг пони зубр тапир ленивец муравьед коала вомбат опоссум ехидна утконос горилла шимпанзе мартышка лемур барс акула скат кальмар осьминог медуза омар креветка устрица морж тюлень нерпа касатка нарвал кашалот ламантин черепаха щука окунь карась лещ сом судак форель лосось сельдь килька тунец угорь пиранья муха комар оса пчела шмель бабочка стрекоза кузнечик сверчок муравей таракан блоха паук скорпион гусеница мотылек светлячок саранча змея удав кобра питон ящерица аллигатор хамелеон игуана варан геккон лягушка жаба тритон саламандра',
+ 'булка батон сушки баранки пряник конфета леденец ириска зефир мармелад халва вафли пончик кекс пирожное эклер круассан бублик сухарь лаваш оладьи сырники омлет яичница блинчики вареники котлета сосиска колбаса сардельки ветчина бекон окорок шашлык шницель гуляш плов рагу жаркое пюре лапша спагетти гречка овсянка пшено манка кисель компот морс лимонад кефир ряженка йогурт сливки простокваша маргарин джем повидло абрикос персик слива вишня черешня виноград апельсин мандарин грейпфрут ананас манго киви гранат инжир хурма финик дыня смородина крыжовник ежевика голубика брусника клюква облепиха капуста свекла редис редька репа тыква кабачок баклажан перец горох фасоль кукуруза чеснок лук укроп петрушка шпинат грибы шампиньон орехи фундук миндаль арахис кешью фисташки семечки специи ваниль корица имбирь горчица кетчуп майонез уксус сахар мука дрожжи',
+ 'ландыш фиалка роза тюльпан нарцисс гвоздика орхидея лилия пион астра мак лютик клевер папоротник мох лишайник камыш осока крапива лопух полынь мята пихта лиственница кедр граб вяз ясень осина ольха акация каштан магнолия пальма баобаб секвойя бамбук кактус дерево куст трава лист ветка корень ствол желудь шишка камень скала утес обрыв овраг равнина степь саванна прерия пастбище поляна чаща роща бор дубрава заросли тропики волна шторм течение родник источник водоем пруд речка поток порог омут плотина льдина иней изморозь град ливень морось слякоть оттепель небо зарница зарево сияние заря сумерки полдень полночь ночь утро весна лето осень зима январь февраль март апрель май июнь июль август сентябрь октябрь ноябрь декабрь климат погода жара мороз стужа духота прохлада ветерок сквозняк торнадо смерч шквал эхо мираж извержение землетрясение наводнение засуха пожар',
+ 'здание квартира лестница лифт улочка аллея тупик шоссе магистраль дорога пешеход пассажир остановка станция платформа перрон касса турникет эскалатор указатель вывеска афиша реклама витрина киоск ларек супермаркет универмаг парикмахерская прачечная мастерская автосервис заправка парковка гараж ратуша собор церковь мечеть храм колокольня замок крепость дворец усадьба особняк коттедж дача общежитие интернат лицей гимназия университет институт академия поликлиника санаторий казарма тюрьма суд прокуратура мэрия банк биржа офис завод фабрика склад элеватор мельница мотоцикл самокат скутер маршрутка электричка грузовик самосвал фургон тягач прицеп экскаватор бульдозер кран асфальт бордюр фонарь скамейка урна клумба газон ограда забор калитка тоннель виадук дамба канал причал маяк верфь порт город деревня село поселок хутор район квартал микрорайон окраина центр столица провинция',
+ 'доктор медсестра терапевт окулист невролог психолог фельдшер провизор аптекарь санитар преподаватель профессор доцент лаборант воспитатель логопед каменщик маляр штукатур кровельщик сварщик токарь фрезеровщик кузнец столяр механик монтер наладчик крановщик тракторист комбайнер шахтер нефтяник официант бармен кондитер мясник рыбак охотник лесник егерь пасечник пастух доярка птичница садовод цветовод виноградарь машинист проводник диспетчер штурман бортпроводник таксист дальнобойщик лоцман матрос боцман дворник почтальон курьер охранник милиционер следователь адвокат нотариус прокурор депутат мэр министр дипломат скульптор ювелир гончар ткач швея модельер стилист визажист фотограф оператор сценарист продюсер диктор ведущий певец танцор циркач клоун фокусник дрессировщик исследователь изобретатель астроном археолог антрополог зоолог ботаник метеоролог статистик экономист финансист банкир маклер торговец коммерсант предприниматель менеджер секретарь администратор консультант аналитик разработчик тестировщик пограничник военный солдат офицер генерал адмирал разведчик сапер танкист парашютист водолаз акробат',
+ 'бадминтон крикет бейсбол софтбол гандбол керлинг санки бобслей скелетон гребля байдарка каноэ яхта виндсерфинг дайвинг рафтинг спринт барьер прыжок копье диск молот ядро шест высота дистанция кросс ходьба боксер борец дзюдоист каратист фехтовальщик перчатки ринг нокаут нокдаун шашки бильярд боулинг дартс городки лапта пятнашки салки прятки волан лук стрела мишень тир гиря скакалка обруч батут брусья перекладина канат кольца козел маты тренажер велотренажер эспандер свисток секундомер табло игрок нападающий защитник вратарь полузащитник капитан болельщик зритель спортсмен олимпиец призер новичок матч турнир финал полуфинал сезон лига сборная команда ничья победа поражение разгром реванш пенальти штрафной угловой офсайд гол дриблинг пас грамота диплом приз трофей стадион гимнаст пловец бегун прыгун метатель штангист гонщик ралли автогонки мотокросс мотогонки',
+ 'табурет скамья лавка сундук буфет сервант шифоньер гардероб трюмо пуфик этажерка стеллаж парта блюдце кружка бокал рюмка графин кувшин термос ваза миска салатник супница сахарница заварник самовар поднос половник шумовка дуршлаг терка ступка скалка сито морозилка духовка вытяжка фен кофеварка мультиварка соковыжималка радио магнитофон компьютер ноутбук планшет телефон принтер роутер пульт розетка выключатель лампочка батарея радиатор кондиционер вентилятор обогреватель простыня наволочка покрывало плед занавеска скатерть салфетка коврик половик гобелен веник совок швабра тряпка ведро таз губка мочалка порошок шампунь потолок стена пол форточка подоконник карниз перила крыльцо терраса мансарда кладовка санузел комната детская столовая кабинет сумка кошелек ключи очки зонт часы календарь свеча спички фонарик коробка мешок пакет корзина платье юбка брюки джинсы рубашка футболка свитер кофта куртка пальто шуба шапка шарф варежки носки колготки ботинки сапоги туфли кроссовки тапочки галстук ремень пояс пижама халат',
+ 'космос земля метеорит шаттл зонд ровер иллюминатор антенна радар наука арифметика тригонометрия статистика логика информатика робототехника механика оптика акустика термодинамика электричество магнетизм радиация сила скорость ускорение масса вес объем плотность давление температура мощность работа импульс частота амплитуда трение инерция атом элемент кислород водород азот углерод железо медь золото серебро алюминий кислота щелочь реакция раствор смесь катализатор таблица клетка ген днк организм бактерия вирус эволюция мутация фотосинтез хромосома число цифра дробь процент степень корень уравнение функция график угол треугольник квадрат круг окружность радиус диаметр периметр площадь куб шар конус цилиндр термометр барометр весы линейка циркуль транспортир калькулятор мензурка пробирка колба паровоз телеграф вертолет подлодка ледокол реактор генератор двигатель мотор робот дрон',
+ 'франция англия польша чехия венгрия румыния болгария сербия хорватия словакия словения швеция дания голландия бельгия ирландия шотландия литва латвия эстония беларусь украина молдова азербайджан киргизия таджикистан туркмения афганистан иран ирак израиль иордания сирия ливан оман катар кувейт индия непал бутан китай корея тайвань малайзия сингапур филиппины камбоджа лаос мьянма пакистан алжир марокко тунис ливия судан эфиопия кения танзания уганда нигерия гана сенегал ангола замбия зимбабве куба ямайка гаити панама гондурас никарагуа колумбия венесуэла эквадор перу боливия чили парагвай уругвай москва париж лондон берлин рим мадрид лиссабон вена прага будапешт варшава афины стамбул каир дубай токио пекин сеул дели бангкок сидней чикаго торонто лима казань самара омск томск тула пенза курск орел псков сочи уфа чита ярославль владимир кострома тверь рязань липецк воронеж саратов волгоград астрахань краснодар ставрополь махачкала грозный мурманск архангельск вологда иркутск красноярск новосибирск екатеринбург челябинск тюмень хабаровск владивосток калининград севастополь ялта бухта мыс коса атолл риф фьорд дюна оазис плато перевал ущелье вершина ледник посадка рейс взлет приземление турбулентность транзит отпуск каникулы поход привал ночлег гид экскурсовод путник странник странствие шезлонг зонтик купальник ласты маска трубка загар путевка бронь номер пансионат кемпинг спальник котелок топор фляга атлас глобус меридиан экватор полюс тропик широта долгота',
+ 'тромбон кларнет гобой фагот туба валторна горн свирель дудка окарина цимбалы гусли домра лютня арфа мандолина укулеле банджо бубен маракасы тамбурин ксилофон литавры гонг орган клавесин баян гармошка нота аккорд тональность октава темп ритм такт тембр регистр мотив куплет припев песня баллада серенада колыбельная хор ансамбль дуэт трио квартет солист вокал джаз рок блюз опера балет фестиваль репетиция премьера афиша сцена занавес кулисы краски гуашь пастель уголь карандаш холст подрамник этюд эскиз набросок автопортрет марина икона гравюра литография коллаж граффити плакат статуя бюст глина мрамор бронза барельеф колонна купол арка свод фасад портик книга сказка басня поэма стихотворение пьеса сценарий рукопись автор критик читатель издатель тираж обложка страница глава абзац строка эпиграф фильм кинотеатр сеанс титры дубль монтаж трюк мультфильм драма боевик триллер ужастик вестерн спектакль актриса роль монолог диалог суфлер антракт гример костюм декорация реквизит рисунок узор вышивка кружево оригами лепка керамика роспись'
+];
+
+/* ---------- 1000 уровней = 100 «миров» по 10 уровней; 10 тем повторяются, слова с каждым кругом длиннее ---------- */
+const TOTAL_LEVELS = 1000, ROMAN = ['','II','III','IV','V','VI','VII','VIII','IX','X'];
+const wordCount = idx => 3 + Math.floor(idx/200);            // слов в уровне: 3..7
+const THEME_WORDS = (function(){
+  const seen = new Set();
+  return THEMES.map((t,ti)=>{
+    const arr = [];
+    (t.words+' '+MORE[ti]).split(/\s+/).filter(Boolean).forEach(w=>{ w=w.toUpperCase(); if(w.length>=3 && !seen.has(w)){ seen.add(w); arr.push(w); } });
+    arr.sort((a,b)=>a.length-b.length);
+    return arr;
+  });
+})();
+const WORLDS = Array.from({length:TOTAL_LEVELS/10},(_,w)=>{
+  const t=THEMES[w%10], p=Math.floor(w/10);
+  return {name:t.name+(p?' '+ROMAN[p]:''), theme:t.theme, emoji:t.emoji, color:t.color, deco:t.deco, ti:w%10, part:p};
+});
+const LEVELS = [];
+(function(){
+  const usage = THEME_WORDS.map(a=>a.map(()=>0));
+  const rng = a => () => { a|=0; a=a+0x6D2B79F5|0; let t=Math.imul(a^a>>>15,1|a); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; };
+  for(let idx=0; idx<TOTAL_LEVELS; idx++){
+    const w=Math.floor(idx/10), l=idx%10, ti=w%10, p=Math.floor(w/10), list=THEME_WORDS[ti], n=list.length;
+    const cnt=wordCount(idx), ws=Math.min(n,64);
+    const start=Math.round(p*(n-ws)/9);                       // окно по длине слов: чем дальше круг, тем длиннее слова
+    const sub=Math.min(ws,Math.max(cnt*4,24));
+    const s0=start+Math.round(l*(ws-sub)/9);
+    const rnd=rng(idx*40503+17);
+    const cand=[]; for(let k=s0;k<s0+sub;k++) cand.push({k,key:usage[ti][k]+rnd()});
+    cand.sort((a,b)=>a.key-b.key);
+    const picked=cand.slice(0,cnt).map(c=>c.k);
+    picked.forEach(k=>usage[ti][k]++);
+    LEVELS.push({idx,world:w,words:picked.map(k=>list[k])});
+  }
+})();
 //WORDS-END
 
 const ALPHA = 'АБВГДЕЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ';
-const wordCount = idx => 3 + Math.floor(idx/25);   // слов в уровне: 3..6
-
-/* ---------- Строим 100 уровней ---------- */
-const LEVELS = [];
-(function(){
-  let idx = 0;
-  WORLDS.forEach((w,wi)=>{
-    const list = w.words.split(/\s+/).filter(Boolean).map(s=>s.toUpperCase());
-    list.sort((a,b)=>a.length-b.length);
-    let need = 0; for(let l=0;l<10;l++) need += wordCount(wi*10+l);
-    const pick = []; for(let k=0;k<need;k++) pick.push(list[Math.floor(k*list.length/need)]);
-    let p = 0;
-    for(let l=0;l<10;l++){
-      const c = wordCount(idx);
-      LEVELS.push({idx, world:wi, words:pick.slice(p,p+c)});
-      p += c; idx++;
-    }
-  });
-})();
 
 /* ---------- Утилиты ---------- */
 const $ = s => document.querySelector(s);
@@ -607,60 +649,145 @@ function updateTop(){
 /* =====================================================================
    КАРТА УРОВНЕЙ
    ===================================================================== */
-const STEP=92, BLOCK=10*STEP+150, PADBOT=90;
+const STEP=92, BLOCK=10*STEP+150, PADBOT=90, NW=WORLDS.length;
 function nodePos(idx,W){
   const w=Math.floor(idx/10), l=idx%10;
   const x = W/2 + Math.sin(idx*0.9)*W*0.27;
-  const y = (9-w)*BLOCK + 40 + (9-l)*STEP + STEP/2;
+  const y = (NW-1-w)*BLOCK + 40 + (9-l)*STEP + STEP/2;
   return {x,y};
 }
+
+/* ---------- мел: рисуем эмодзи и надписи «мелом» на лету ---------- */
+const CHALKS=['#ffffff','#fff1a8','#ffc2dc','#a9e0ff','#c9f7b0'];
+const chalkCache={};
+function hexRgb(h){ const n=parseInt(h.slice(1),16); return [n>>16&255,n>>8&255,n&255]; }
+function strHash(s){ let h=2166136261; for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return h>>>0; }
+// контур эмодзи (по границам цвета и формы) + штриховка, с «меловой» шероховатостью
+function chalkSprite(emoji,color){
+  const key=emoji+'|'+color; if(chalkCache[key]) return chalkCache[key];
+  const S=112, c=document.createElement('canvas'); c.width=c.height=S;
+  const x=c.getContext('2d',{willReadFrequently:true});
+  x.font=`${S*0.74}px "Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif`;
+  x.textAlign='center'; x.textBaseline='middle'; x.fillText(emoji,S/2,S/2+S*0.04);
+  const src=x.getImageData(0,0,S,S).data, f=new Float32Array(S*S), a=new Float32Array(S*S);
+  for(let i=0;i<S*S;i++){ const al=src[i*4+3]/255; a[i]=al*255; f[i]=al>.1?(src[i*4]*.3+src[i*4+1]*.59+src[i*4+2]*.11):255; }
+  const out=x.createImageData(S,S), o=out.data, rgb=hexRgb(color), rnd=mulberry32(strHash(key));
+  const put=(px,py,al)=>{ const j=(py*S+px)*4; if(o[j+3]>=al) return; o[j]=rgb[0]; o[j+1]=rgb[1]; o[j+2]=rgb[2]; o[j+3]=al; };
+  for(let y=1;y<S-1;y++) for(let xx=1;xx<S-1;xx++){
+    const i=y*S+xx;
+    const gx=-f[i-S-1]-2*f[i-1]-f[i+S-1]+f[i-S+1]+2*f[i+1]+f[i+S+1], gy=-f[i-S-1]-2*f[i-S]-f[i-S+1]+f[i+S-1]+2*f[i+S]+f[i+S+1];
+    const ax=-a[i-S-1]-2*a[i-1]-a[i+S-1]+a[i-S+1]+2*a[i+1]+a[i+S+1], ay=-a[i-S-1]-2*a[i-S]-a[i-S+1]+a[i+S-1]+2*a[i+S]+a[i+S+1];
+    const edge=Math.max(Math.hypot(gx,gy)/4*1.4, Math.hypot(ax,ay)/4);
+    if(edge>38){
+      if(rnd()>.16){ const al=Math.round(255*(.6+rnd()*.4)); put(xx,y,al); put(xx+1,y,al*.85); put(xx,y+1,al*.85); }
+    } else if(a[i]>100 && (xx+y)%7===0 && rnd()>.45) put(xx,y,60);
+  }
+  x.clearRect(0,0,S,S); x.putImageData(out,0,0);
+  return chalkCache[key]=c.toDataURL();
+}
+function chalkText(txt,color,size){
+  const key='T'+txt+'|'+color+'|'+size; if(chalkCache[key]) return chalkCache[key];
+  const font=`${size}px "Comic Sans MS","Chalkboard SE","Marker Felt",cursive`;
+  const m=document.createElement('canvas').getContext('2d'); m.font=font;
+  const w=Math.ceil(m.measureText(txt).width)+24, h=Math.ceil(size*1.5);
+  const c=document.createElement('canvas'); c.width=w; c.height=h;
+  const x=c.getContext('2d',{willReadFrequently:true});
+  x.font=font; x.fillStyle=color; x.textBaseline='middle'; x.fillText(txt,12,h/2);
+  const im=x.getImageData(0,0,w,h), d=im.data, rnd=mulberry32(strHash(key));
+  for(let i=3;i<d.length;i+=4) if(d[i]>0 && rnd()<.24) d[i]*=.22;
+  x.putImageData(im,0,0);
+  return chalkCache[key]=c.toDataURL();
+}
+const CHALK_FORMULAS=['2 + 2 = 4','π ≈ 3,14','a² + b² = c²','E = mc²','5 × 5 = 25','√9 = 3','x = ?','1 + 1 = 2','7 × 8 = 56','∑ n'];
+function populateBoard(el){
+  if(el.dataset.done) return; el.dataset.done=1;
+  const wi=+el.dataset.w, w=WORLDS[wi], rnd=mulberry32(wi*131+7), W=el.clientWidth||360, bt=(NW-1-wi)*BLOCK;
+  let h='';
+  // что уже занято: узлы уровней, дорога, баннер, полка и всё, что мы уже нарисовали
+  const boxes=[], blocked=[];                       // boxes — прямоугольники, blocked — круги {x,y,r}
+  for(let i=Math.max(0,wi*10-1);i<wi*10+11 && i<TOTAL_LEVELS;i++){
+    const p=nodePos(i,W); blocked.push({x:p.x,y:p.y-bt,r:46},{x:p.x,y:p.y-bt-44,r:30});
+    if(i>0){ const q=nodePos(i-1,W), m=(p.y+q.y)/2;
+      for(let t=0.04;t<1;t+=0.06){ const u=1-t, bx=q.x*(u*u*u+3*u*u*t)+p.x*(3*u*t*t+t*t*t), by=q.y*u*u*u+m*3*u*u*t+m*3*u*t*t+p.y*t*t*t; blocked.push({x:bx,y:by-bt,r:24}); } }
+  }
+  const free=(x,y,bw,bh)=>{
+    if(x<14||y<8||x+bw>W-14||y+bh>BLOCK-134) return false;                  // поля, баннер и полка
+    for(const q of boxes) if(x<q.x+q.w+10 && x+bw+10>q.x && y<q.y+q.h+10 && y+bh+10>q.y) return false;
+    for(const c of blocked){ const nx=Math.max(x,Math.min(c.x,x+bw)), ny=Math.max(y,Math.min(c.y,y+bh)); if((nx-c.x)**2+(ny-c.y)**2<c.r*c.r) return false; }
+    return true;
+  };
+  const place=(bw,bh,tries)=>{ for(let k=0;k<tries;k++){ const x=14+rnd()*(W-28-bw), y=8+rnd()*(BLOCK-142-bh); if(free(x,y,bw,bh)){ boxes.push({x,y,w:bw,h:bh}); return {x,y}; } } return null; };
+  // мазки пыли (не мешают)
+  for(let k=0;k<3;k++) h+=`<i class="smudge" style="left:${(rnd()*70).toFixed(0)}%;top:${(rnd()*BLOCK*.8).toFixed(0)}px;width:${(120+rnd()*160).toFixed(0)}px;height:${(30+rnd()*40).toFixed(0)}px;transform:rotate(${(rnd()*50-25).toFixed(0)}deg)"></i>`;
+  // название темы — всегда сверху
+  const tt=chalkText(w.theme,'#ffffff',40), tw=Math.min(W-60,w.theme.length*24+30);
+  boxes.push({x:(W-tw)/2,y:14,w:tw,h:62});
+  h+=`<img class="chalk txt" alt="" src="${tt}" style="left:50%;top:22px;transform:translateX(-50%) rotate(-3deg)">`;
+  // рисунки по теме: сначала крупные, потом помельче; ставим только туда, где свободно
+  const sizes=[96,88,84,78,74,70,66,62,58,54,52,50,48,46];
+  sizes.forEach((sz,k)=>{
+    const pos=place(sz,sz,70); if(!pos) return;
+    const e=w.deco[(k+wi)%w.deco.length], col=CHALKS[Math.floor(rnd()*CHALKS.length)], rot=(rnd()*30-15).toFixed(0);
+    h+=`<img class="chalk" alt="" src="${chalkSprite(e,col)}" style="left:${pos.x.toFixed(0)}px;top:${pos.y.toFixed(0)}px;width:${sz}px;transform:rotate(${rot}deg)">`;
+  });
+  // школьные формулы — тоже без наложения
+  for(let k=0;k<3;k++){
+    const t=CHALK_FORMULAS[Math.floor(rnd()*CHALK_FORMULAS.length)], col=CHALKS[Math.floor(rnd()*CHALKS.length)], tw2=t.length*15+26;
+    const pos=place(tw2,40,50); if(!pos) continue;
+    h+=`<img class="chalk txt" alt="" src="${chalkText(t,col,26)}" style="left:${pos.x.toFixed(0)}px;top:${pos.y.toFixed(0)}px;transform:rotate(${(rnd()*16-8).toFixed(0)}deg)">`;
+  }
+  el.insertAdjacentHTML('beforeend',h);
+}
+let mapObs=null;
+
 function renderMap(){
   const sc=$('#mapScroll'), inner=$('#mapInner');
-  const W=sc.clientWidth||360, H=10*BLOCK+PADBOT;
-  const cur=curLevel(), unlockedTo=Math.min(cur,99);
+  const W=sc.clientWidth||360, H=NW*BLOCK+PADBOT;
+  const cur=curLevel(), unlockedTo=Math.min(cur,TOTAL_LEVELS-1);
   inner.style.height=H+'px';
+  const pts=[]; for(let i=0;i<TOTAL_LEVELS;i++) pts.push(nodePos(i,W));
   let html='';
-  // фоны миров
-  WORLDS.forEach((w,wi)=>{
-    const top=w.color, bot=(WORLDS[wi-1]||w).color;
-    html+=`<div class="block" style="top:${(9-wi)*BLOCK}px;height:${BLOCK+(wi===0?PADBOT:0)}px;background:linear-gradient(180deg,${top} 0%,${top} 18%,${bot} 100%)"></div>`;
-  });
-  // декор
-  WORLDS.forEach((w,wi)=>{
-    const rnd=mulberry32(wi*131+7);
-    for(let k=0;k<16;k++){
-      const left=rnd()*88, top=(9-wi)*BLOCK+40+rnd()*(BLOCK-190), size=34+rnd()*38;
-      html+=`<div class="decor" style="left:${left}%;top:${top}px;font-size:${size}px;transform:rotate(${(rnd()*40-20).toFixed(0)}deg)">${w.deco[k%w.deco.length]}</div>`;
+  for(let wi=0;wi<NW;wi++){
+    const w=WORLDS[wi], top=w.color, bot=(WORLDS[wi-1]||w).color, bt=(NW-1-wi)*BLOCK, hh=BLOCK+(wi===0?PADBOT:0);
+    html+=`<div class="board" data-w="${wi}" style="top:${bt}px;height:${hh}px;background:linear-gradient(180deg,${top} 0%,${top} 18%,${bot} 100%)"></div>`;
+    // дорога мелом для этого мира
+    let d='', g='';
+    for(let i=wi*10;i<wi*10+10;i++){
+      if(i===0) continue;
+      const a=pts[i-1], b=pts[i], m=(a.y+b.y)/2, seg=` M${a.x.toFixed(1)},${(a.y-bt).toFixed(1)} C${a.x.toFixed(1)},${(m-bt).toFixed(1)} ${b.x.toFixed(1)},${(m-bt).toFixed(1)} ${b.x.toFixed(1)},${(b.y-bt).toFixed(1)}`;
+      d+=seg; if(i<=unlockedTo) g+=seg;
     }
-  });
-  // дорога
-  const pts=[];for(let i=0;i<100;i++)pts.push(nodePos(i,W));
-  const road=(to)=>{let d=`M${pts[0].x},${pts[0].y}`;for(let i=1;i<=to;i++){const a=pts[i-1],b=pts[i],m=(a.y+b.y)/2;d+=` C${a.x},${m} ${b.x},${m} ${b.x},${b.y}`}return d};
-  html+=`<svg width="${W}" height="${H}" style="left:0;top:0;pointer-events:none;z-index:1">
-    <path d="${road(99)}" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="26" stroke-linecap="round"/>
-    <path d="${road(99)}" fill="none" stroke="rgba(0,0,0,.18)" stroke-width="5" stroke-dasharray="2 14" stroke-linecap="round"/>
-    ${unlockedTo>0?`<path d="${road(unlockedTo)}" fill="none" stroke="#ffd35c" stroke-width="12" stroke-linecap="round" opacity=".95"/>`:''}
-  </svg>`;
-  // баннеры миров
-  WORLDS.forEach((w,wi)=>{
+    html+=`<svg class="road" width="${W}" height="${hh}" style="top:${bt}px;overflow:visible">
+      <path d="${d}" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="30" stroke-linecap="round"/>
+      <path d="${d}" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="5" stroke-dasharray="14 11" stroke-linecap="round"/>
+      ${g?`<path d="${g}" fill="none" stroke="#ffd35c" stroke-width="8" stroke-dasharray="14 11" stroke-linecap="round"/>`:''}</svg>`;
+    html+=`<div class="ledge" style="top:${bt+BLOCK-12}px"><i></i><i></i><i></i><b></b></div>`;
     const locked = wi*10>cur;
-    html+=`<div class="banner" style="top:${(9-wi)*BLOCK+BLOCK-112}px"><div class="rib">${locked?'🔒':w.emoji} Мир ${wi+1} · ${w.name}</div><div class="sub">${w.theme} · уровни ${wi*10+1}–${wi*10+10}</div></div>`;
-  });
+    html+=`<div class="banner" style="top:${bt+BLOCK-112}px"><div class="rib">${locked?'🔒':w.emoji} Мир ${wi+1} · ${w.name}</div><div class="sub">${w.theme} · уровни ${wi*10+1}–${wi*10+10}</div></div>`;
+  }
+  html+='<div class="frame l"></div><div class="frame r"></div>';
   // узлы
-  for(let i=0;i<100;i++){
+  for(let i=0;i<TOTAL_LEVELS;i++){
     const p=pts[i], done=!!S.levels[i], isCur=i===cur, locked=i>cur, boss=i%10===9;
     const st=done?'⭐'.repeat(S.levels[i].stars)+'☆'.repeat(3-S.levels[i].stars):'';
     const cls=['node',done?'done':'',isCur?'cur':'',locked?'lock':'',boss?'boss':''].join(' ');
-    html+=`<button class="${cls}" data-i="${i}" style="left:${p.x}px;top:${p.y}px;--n:${Math.min(14,Math.abs(i-cur))}">${locked?'🔒':(boss&&!done?'🏆':i+1)}${done?`<span class="st">${st}</span>`:''}</button>`;
+    html+=`<button class="${cls}" data-i="${i}" style="left:${p.x.toFixed(1)}px;top:${p.y.toFixed(1)}px;--n:${Math.min(14,Math.abs(i-cur))}">${locked?'🔒':(boss&&!done?'🏆':i+1)}${done?`<span class="st">${st}</span>`:''}</button>`;
   }
-  if(cur<100){ const p=pts[cur]; html+=`<div class="me" style="left:${p.x}px;top:${p.y-42}px">${S.avatar}</div>`; }
+  if(cur<TOTAL_LEVELS){ const p=pts[cur]; html+=`<div class="me" style="left:${p.x}px;top:${p.y-42}px">${S.avatar}</div>`; }
   inner.innerHTML=html;
   inner.querySelectorAll('.node').forEach(b=>b.onclick=()=>openLevelInfo(+b.dataset.i));
-  const focus=pts[Math.min(cur,99)];
+  // рисунки мелом дорисовываем лениво — только для миров рядом с экраном
+  const boards=[...inner.querySelectorAll('.board')];
+  if(mapObs){ mapObs.disconnect(); mapObs=null; }
+  if('IntersectionObserver' in window){
+    mapObs=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ populateBoard(e.target); mapObs.unobserve(e.target); } }),{root:sc,rootMargin:'1400px 0px'});
+    boards.forEach(b=>mapObs.observe(b));
+  } else boards.slice(0,6).forEach(populateBoard);
+  const focus=pts[Math.min(cur,TOTAL_LEVELS-1)];
   sc.scrollTop=Math.max(0,focus.y-sc.clientHeight*0.6);
   // после победы фишка-аватар прыгает с пройденного уровня на новый
-  if(lastWon!==null && lastWon<cur && cur<100){
-    const me=inner.querySelector('.me'), a=pts[lastWon], b=pts[cur], from=lastWon; lastWon=null;
+  if(lastWon!==null && lastWon<cur && cur<TOTAL_LEVELS){
+    const me=inner.querySelector('.me'), a=pts[lastWon], b=pts[cur]; lastWon=null;
     if(me){
       me.style.animation='none'; me.style.left=a.x+'px'; me.style.top=(a.y-42)+'px';
       const node=inner.querySelector(`.node[data-i="${cur}"]`); if(node) node.style.visibility='hidden';
@@ -677,7 +804,7 @@ function renderMap(){
 let lastWon=null;
 function scrollMapToWorld(wi){
   showTab('map');
-  const sc=$('#mapScroll'), idx=Math.min(wi*10+(wi*10<=curLevel()?Math.min(9,Math.max(0,curLevel()-wi*10)):0),99);
+  const sc=$('#mapScroll'), idx=Math.min(wi*10+(wi*10<=curLevel()?Math.min(9,Math.max(0,curLevel()-wi*10)):0),TOTAL_LEVELS-1);
   const p=nodePos(idx,sc.clientWidth||360);
   sc.scrollTo({top:Math.max(0,p.y-sc.clientHeight*0.6),behavior:'smooth'});
 }
@@ -747,8 +874,8 @@ function renderProfile(){
       <div class="xpTxt">Опыт: ${S.xp} / ${need}</div>
     </div>
     <div class="stats">
-      <div class="stat"><b>${done}/100</b><span>уровней пройдено</span></div>
-      <div class="stat"><b>⭐ ${starsTotal()}</b><span>звёзд из 300</span></div>
+      <div class="stat"><b>${done}/${TOTAL_LEVELS}</b><span>уровней пройдено</span></div>
+      <div class="stat"><b>⭐ ${starsTotal()}</b><span>звёзд из ${TOTAL_LEVELS*3}</span></div>
       <div class="stat"><b>${S.stats.words}</b><span>слов разгадано</span></div>
       <div class="stat"><b>${S.stats.mistakes}</b><span>ошибок сделано</span></div>
     </div>
@@ -770,7 +897,7 @@ function openSettings(){
   const m=modal({icon:'⚙️',title:'Настройки',close:true,
     body:`<div class="toggle">🔊 Звук<div class="sw ${S.sound?'on':''}" id="swSound"></div></div>
       <div class="toggle">📳 Вибрация<div class="sw ${S.vib?'on':''}" id="swVib"></div></div>
-      <p style="margin-top:14px"><b>Vershbrain</b> · Головоломка для людей<br>Создатель игры — <b>${CREATOR}</b><br>100 уровней · без рекламы</p>`,
+      <p style="margin-top:14px"><b>Vershbrain</b> · Головоломка для людей<br>Создатель игры — <b>${CREATOR}</b><br>1000 уровней · без рекламы</p>`,
     buttons:[
      {text:'📤 Код прогресса (сохранить)',cls:'blue',keep:true,fn:exportCode},
      {text:'📥 Загрузить код прогресса',cls:'blue',keep:true,fn:importCode},
@@ -830,7 +957,7 @@ function newGame(idx){
   const letters=[...new Set(words.join('').split(''))];
   const nums=shuffle(Array.from({length:ALPHA.length},(_,i)=>i+1),rnd);
   const map={}; ALPHA.split('').forEach((ch,i)=>map[ch]=nums[i]);
-  let reveal=Math.round(letters.length*(0.6-0.4*idx/99));
+  let reveal=Math.round(letters.length*(0.6-0.45*idx/999));
   reveal=Math.max(0,Math.min(reveal,letters.length-2));
   const given=shuffle(letters.slice(),rnd).slice(0,reveal);
   const g={idx,words,map,letters:new Set(letters),given:new Set(given),solved:new Set(given),mistakes:0,allowed:BASE_LIVES,bought:0,wrong:{},sel:null};
@@ -854,7 +981,7 @@ function startLevel(idx){
 function buildPad(intro){
   const pad=$('#pad'); const maxLen=Math.max(...G.words.map(w=>w.length));
   const inner=Math.min(pad.parentElement.clientWidth||360,500)-24-44;
-  const cw=Math.max(20,Math.min(52,Math.floor(inner/maxLen/1.16)));
+  const cw=Math.max(15,Math.min(52,Math.floor(inner/maxLen/1.16)));
   pad.style.setProperty('--cw',cw+'px');
   let h='<div class="rings">'+'<i></i>'.repeat(7)+'</div>';
   let k=0;
@@ -948,18 +1075,18 @@ function onLose(){
       {text:'🗺 На карту',cls:'gray',fn:()=>{clearGame();G=null;leaveGame();}}
     ]});
 }
-function rewardCoins(idx,stars){ return 15+stars*5+Math.floor(idx/10)*2; }
+function rewardCoins(idx,stars){ return 15+stars*5+Math.floor(idx/50); }
 function onWin(){
   const idx=G.idx, L=LEVELS[idx];
   const stars = G.bought>0 ? 1 : Math.max(1,3-G.mistakes);
   const first=!S.levels[idx], prev=S.levels[idx]?S.levels[idx].stars:0;
   const coins = first?rewardCoins(idx,stars):5;
-  const xp = first?30+10*stars+Math.floor(idx/10)*4:10;
+  const xp = first?30+10*stars+Math.floor(idx/20)*3:10;
   S.levels[idx]={stars:Math.max(prev,stars)};
   S.coins+=coins; S.xp+=xp; S.stats.wins++; S.stats.words+=G.words.length;
   let ups=0; while(S.xp>=xpNeed(S.plvl)){ S.xp-=xpNeed(S.plvl); S.plvl++; S.coins+=25; ups++; }
   save(); clearGame(); sfx.win(); vibe([80,40,80,40,160]);
-  const last=idx===99, nextW = !last && LEVELS[idx+1].world!==L.world;
+  const last=idx===TOTAL_LEVELS-1, nextW = !last && LEVELS[idx+1].world!==L.world;
   const grade=['','3','4','5'][stars], gtxt=['','Неплохо!','Хорошо!','Отлично!'][stars];
   modal({board:true,title:last?'Ты прошёл всю игру!':`Урок ${idx+1} пройден!`,
     body:`<div class="gradeRow"><div class="grade">${grade}</div><div class="gradeTxt">${gtxt}<small>оценка за урок</small></div></div>
@@ -967,7 +1094,7 @@ function onWin(){
       <div class="reward"><div class="rw">💵 +<b data-n="${coins}">0</b></div><div class="rw">✨ +<b data-n="${xp}">0</b> опыта</div></div>
       ${ups?`<div class="lvlup">🎖 Новый уровень игрока: <b>${S.plvl}</b> · «${titleOf(S.plvl)}»<br>Бонус +${25*ups} 💵</div>`:''}
       ${nextW?`<p>🌍 Открыт новый мир: <b>${WORLDS[LEVELS[idx+1].world].name}</b>!</p>`:''}
-      ${last?'<p>Все 100 уровней позади. Ты настоящий мастер Vershbrain!</p>':''}`,
+      ${last?'<p>Все 1000 уровней позади. Ты настоящий мастер Vershbrain!</p>':''}`,
     buttons:[ ...(last?[]:[{text:'Дальше ▶',fn:()=>startLevel(idx+1)}]), {text:'🗺 На карту',cls:last?'':'blue',fn:()=>{G=null;lastWon=idx;leaveGame();}} ]});
   updateTop();
   setTimeout(()=>{
