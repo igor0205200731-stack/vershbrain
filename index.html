@@ -298,6 +298,64 @@ button{font-family:inherit;font-weight:900;cursor:pointer;border:0;color:inherit
 @keyframes nodeIn{from{transform:translate(-50%,-50%) scale(0) rotate(-40deg)}to{transform:translate(-50%,-50%) scale(1)}}
 #hintBtn.ready b{animation:coinBump 2.4s ease-in-out infinite}
 
+
+/* ---------- новые вкладки: спасение, вызов, квесты ---------- */
+#nav button{font-size:11px;padding:5px 0}
+#nav button span{font-size:21px}
+.floatBtn{position:absolute;right:16px;top:12px;z-index:7;background:rgba(0,0,0,.5);color:#fff;border-radius:16px;padding:8px 14px;font-size:15px;box-shadow:0 3px 0 rgba(0,0,0,.35)}
+.genderRow{display:flex;gap:12px;justify-content:center;margin-top:10px}
+.gBtn{flex:1;background:#eef4ff;border-radius:18px;padding:12px 6px;font-size:17px;color:var(--navy);border:4px solid transparent;transition:.15s}
+.gBtn .ge{display:block;font-size:44px;line-height:1.1}
+.gBtn.on{background:#fff3c8;border-color:var(--yellow);transform:scale(1.04)}
+.btn.sm{padding:8px 14px;font-size:15px;border-radius:14px}
+
+#rescue{background:radial-gradient(ellipse at 50% 18%,#3f3280 0,#1d2250 55%,#12183a 100%)}
+.rbox{flex:1;min-height:0;position:relative;padding:4px}
+#rcv{display:block;margin:0 auto;touch-action:manipulation;cursor:pointer}
+.rhint{text-align:center;color:#cfd8ff;font-size:13px;padding:6px 14px max(12px,env(safe-area-inset-bottom));text-shadow:0 2px 0 rgba(0,0,0,.4)}
+.rHead{background:linear-gradient(180deg,#3f3280,#262057);border-radius:22px;padding:14px 16px;color:#fff;text-align:center;box-shadow:0 5px 0 rgba(0,0,0,.25);margin-bottom:12px}
+.rHead .t{display:block;font-size:23px}
+.rHead .cd{color:#ffe36b}
+.rHead small{display:block;margin-top:6px;opacity:.85;font-size:13px}
+.rmap{position:relative;border-radius:24px;overflow:hidden;background:linear-gradient(180deg,#2d1f55,#1b2f55 55%,#183b52);box-shadow:inset 0 0 40px rgba(0,0,0,.4),0 5px 0 rgba(0,0,0,.25)}
+.rmap::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,rgba(255,255,255,.035) 0 2px,transparent 2px 46px),repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 2px,transparent 2px 46px)}
+.rmap>*{position:absolute}
+.rmap>svg{left:0;top:0;pointer-events:none}
+.rvillain{left:50%;top:14px;transform:translateX(-50%);text-align:center;z-index:2;width:90%}
+.rbubble{display:inline-block;background:#fff;color:#7a1d3f;border-radius:16px;padding:6px 14px;font-size:14px;position:relative;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.rbubble::after{content:"";position:absolute;left:50%;bottom:-9px;margin-left:-8px;border:9px solid transparent;border-top-color:#fff;border-bottom:0}
+.rteacher{font-size:74px;line-height:1.05;margin-top:12px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.4));animation:teach 2.4s ease-in-out infinite}
+@keyframes teach{50%{transform:rotate(-4deg) translateY(-4px)}}
+.rpointer{position:absolute;left:57%;top:92px;width:74px;height:6px;border-radius:3px;background:linear-gradient(90deg,#e0a65a,#c4813a);transform:rotate(-30deg);transform-origin:left center;box-shadow:0 2px 0 rgba(0,0,0,.3)}
+.rpointer::after{content:"";position:absolute;right:-3px;top:-2px;width:10px;height:10px;border-radius:50%;background:#ff3b4f}
+.rnode{transform:translate(-50%,-50%);width:56px;height:56px;border-radius:50%;font-size:21px;color:#fff;border:3px solid #fff;display:grid;place-items:center;z-index:3;background:linear-gradient(180deg,#d3dbea,#9aa7c0);box-shadow:0 5px 0 #6c7a99,0 8px 10px rgba(0,0,0,.3)}
+.rnode.done{background:linear-gradient(180deg,#7be86a,#2fb63b);box-shadow:0 5px 0 #1f8a2b,0 8px 10px rgba(0,0,0,.3)}
+.rnode.cur{background:linear-gradient(180deg,#ffd35c,#ff8a1f);box-shadow:0 5px 0 #c4560a,0 0 0 6px rgba(255,255,255,.4);width:66px;height:66px;font-size:26px;animation:rpulse 1.4s ease-in-out infinite}
+@keyframes rpulse{50%{transform:translate(-50%,-50%) scale(1.09)}}
+.rnode .st{position:absolute;bottom:-17px;left:50%;transform:translateX(-50%);font-size:12px;white-space:nowrap}
+.rme{transform:translate(-50%,-100%);z-index:4;font-size:30px;pointer-events:none;animation:hop 1s ease-in-out infinite}
+
+.qHead{color:#fff;text-align:center;margin:2px 0 12px;text-shadow:0 2px 0 rgba(0,0,0,.3);font-size:14px}
+.qHead b.t{display:block;font-size:24px}
+.qHead .cd{color:#ffe36b}
+.qCard{display:flex;align-items:center;gap:12px;background:#fff;border-radius:20px;padding:12px 14px;margin-bottom:10px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.qCard.fin{opacity:.6}
+.qIco{font-size:30px;width:48px;height:48px;border-radius:14px;background:#eef4ff;display:grid;place-items:center;flex:none}
+.qMid{flex:1;min-width:0}
+.qMid b{display:block;font-size:16px;line-height:1.2}
+.qMid small{color:#6a79a3;font-size:12px}
+.qBar{height:10px;border-radius:6px;background:#e1e9f7;margin-top:6px;overflow:hidden}
+.qBar i{display:block;height:100%;background:linear-gradient(180deg,#7be86a,#2fb63b);border-radius:6px}
+.dCard{background:linear-gradient(180deg,#fff,#eaf3ff);border-radius:28px;padding:22px 18px;text-align:center;box-shadow:0 8px 0 rgba(0,0,0,.2)}
+.dTrophy{font-size:84px;line-height:1;animation:bob2 2s ease-in-out infinite;filter:drop-shadow(0 8px 6px rgba(0,0,0,.25))}
+@keyframes bob2{50%{transform:translateY(-8px) rotate(4deg)}}
+.dCard h2{margin:6px 0 4px;font-size:26px}
+.dCard p{margin:6px 0;color:#4a5a86;font-size:15px;line-height:1.4}
+.dRew{display:flex;gap:10px;justify-content:center;margin:12px 0}
+.dDone{background:#e4f8e0;color:#1f8a2b;border-radius:16px;padding:12px;font-size:18px;margin:10px 0}
+.dCd{margin-top:14px;color:#6a79a3;font-size:14px}
+.dCd .cd{color:var(--navy)}
+
 /* ---------- школьная доска ---------- */
 .mcard.board{--chalk:#f6f8f0;color:var(--chalk);font-family:"Comic Sans MS","Chalkboard SE","Marker Felt","Segoe Print",cursive;font-weight:700;
   background:radial-gradient(ellipse at 25% 15%,#3c7a60 0,#2a5a46 45%,#1d4333 100%);
@@ -390,14 +448,18 @@ button{font-family:inherit;font-weight:900;cursor:pointer;border:0;color:inherit
       <button class="iconBtn" id="gearBtn">⚙️</button>
     </div>
     <div id="stage">
-      <div class="tab active" id="tab-map"><div class="mapScroll" id="mapScroll"><div class="mapInner" id="mapInner"></div></div></div>
+      <div class="tab active" id="tab-map"><div class="mapScroll" id="mapScroll"><div class="mapInner" id="mapInner"></div></div><button class="floatBtn" id="globeBtn">🌍 Миры</button></div>
       <div class="tab" id="tab-globe"><div class="scroll" id="globeScroll"></div></div>
+      <div class="tab" id="tab-rescue"><div class="scroll" id="rescueScroll"></div></div>
+      <div class="tab" id="tab-daily"><div class="scroll" id="dailyScroll"></div></div>
+      <div class="tab" id="tab-quests"><div class="scroll" id="questScroll"></div></div>
       <div class="tab" id="tab-prof"><div class="scroll" id="profScroll"></div></div>
     </div>
     <div id="nav">
       <button data-tab="map" class="active"><span>🗺️</span>Карта</button>
-      <button data-tab="globe"><span>🌍</span>Миры</button>
-      <button id="giftBtn"><span>🎁</span>Бонус<i class="dot" id="giftDot"></i></button>
+      <button data-tab="rescue"><span>🚑</span>Спасение</button>
+      <button data-tab="daily"><span>🏆</span>Вызов</button>
+      <button data-tab="quests"><span>📜</span>Квесты<i class="dot" id="qDot"></i></button>
       <button data-tab="prof"><span>👤</span>Профиль</button>
     </div>
   </section>
@@ -413,6 +475,17 @@ button{font-family:inherit;font-weight:900;cursor:pointer;border:0;color:inherit
     <div class="padWrap"><div class="pad" id="pad"></div></div>
     <div class="tools"><button class="tool" id="hintBtn">💡 Подсказка <b>💵 <span id="hintCost"></span></b></button></div>
     <div class="kb" id="kb"></div>
+  </section>
+
+  <!-- СПАСЕНИЕ: игра -->
+  <section id="rescue" class="view">
+    <div class="gTop">
+      <button class="iconBtn" id="rPause">❚❚</button>
+      <div class="mid"><b id="rTitle">Спасение</b><span id="rSub">ходов: 0</span></div>
+      <button class="iconBtn" id="rRestart">🔄</button>
+    </div>
+    <div class="rbox" id="rbox"><canvas id="rcv"></canvas></div>
+    <div class="rhint">Тапни по золотой булавке, чтобы вытащить её. Победи училку и спаси друзей!</div>
   </section>
 
   <div id="modal"></div>
@@ -506,13 +579,21 @@ const $ = s => document.querySelector(s);
 const $$ = s => [...document.querySelectorAll(s)];
 function mulberry32(a){return function(){a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
 function shuffle(arr,rnd){for(let i=arr.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[arr[i],arr[j]]=[arr[j],arr[i]]}return arr}
-const todayStr = () => new Date().toISOString().slice(0,10);
+// ---- время по Москве (UTC+3, без перехода на летнее) — всё «ежедневное» обновляется в 00:00 МСК ----
+const MSK_MS = 3*3600*1000;
+const mskNow = () => Date.now() + MSK_MS;
+const dayNum = () => Math.floor(mskNow()/86400000);
+const dayKey = () => new Date(mskNow()).toISOString().slice(0,10);
+const msToMidnight = () => 86400000 - (mskNow() % 86400000);
+const fmtHMS = ms => { const t=Math.max(0,Math.floor(ms/1000)); return [Math.floor(t/3600),Math.floor(t%3600/60),t%60].map(v=>String(v).padStart(2,'0')).join(':'); };
+const todayStr = () => dayKey();
 
 /* ---------- Сохранение ---------- */
-function defaults(){return{name:'',avatar:'🦊',coins:100,xp:0,plvl:1,levels:{},sound:true,vib:true,
-  daily:{last:'',streak:0},stats:{wins:0,words:0,mistakes:0}}}
+function defaults(){return{name:'',gender:'',avatar:'🦊',coins:100,xp:0,plvl:1,levels:{},sound:true,vib:true,startDay:dayNum(),
+  daily:{last:'',streak:0},stats:{wins:0,words:0,mistakes:0,rescued:0},
+  rescue:{day:'',done:[],stars:[],bonus:false},dly:{day:'',done:false},q:{day:'',list:[],bonus:false}}}
 let S = defaults();
-function applySave(r){ S = Object.assign(defaults(), r); S.daily=Object.assign(defaults().daily,r.daily||{}); S.stats=Object.assign(defaults().stats,r.stats||{}); S.levels=r.levels||{}; }
+function applySave(r){ S = Object.assign(defaults(), r); S.daily=Object.assign(defaults().daily,r.daily||{}); S.stats=Object.assign(defaults().stats,r.stats||{}); S.levels=r.levels||{}; S.rescue=Object.assign(defaults().rescue,r.rescue||{}); S.dly=Object.assign(defaults().dly,r.dly||{}); S.q=Object.assign(defaults().q,r.q||{}); }
 // читаем основное сохранение, а если оно повреждено — резервную копию
 for(const key of ['vb_save','vb_save_bak']){
   try{ const r=JSON.parse(localStorage.getItem(key)||'null'); if(r&&typeof r==='object'){ applySave(r); break; } }catch(e){}
@@ -528,7 +609,7 @@ const HINT_COST = 30, EXTRA_COST = 60, EXTRA_CROSSES = 2, BASE_LIVES = 3;
 const xpNeed = l => 80 + 20*l;
 const TITLES = ['Новичок','Любопытный','Смекалистый','Знаток','Эрудит','Мудрец','Мастер слов','Гроссмейстер','Легенда','Vershbrain-гуру'];
 const titleOf = l => TITLES[Math.min(TITLES.length-1, Math.floor((l-1)/3))];
-const AVATARS = ['🦊','🐼','🦁','🐯','🐸','🐵','🦉','🐧','🦄','🐙','🤖','👽','🧙','🐱','👑','🧠'];
+const AVATARS = ['👦','👧','🦊','🐼','🦁','🐯','🐸','🐵','🦉','🐧','🦄','🐙','🤖','👽','🧙','🐱','👑','🧠'];
 function curLevel(){ let n=0; while(S.levels[n]) n++; return n; }   // индекс текущего уровня (100 = всё пройдено)
 const starsTotal = () => Object.values(S.levels).reduce((a,l)=>a+l.stars,0);
 
@@ -604,7 +685,7 @@ function revealFx(ch,wasDone,combo){
   now.forEach((d,wi)=>{ if(d && !wasDone[wi]){
     setTimeout(()=>{
       const row=document.querySelector(`#pad .row[data-w="${wi}"]`); if(!row) return;
-      row.classList.add('wdone'); setTimeout(()=>row.classList.remove('wdone'),1100);
+      row.classList.add('wdone'); setTimeout(()=>row.classList.remove('wdone'),1100); track('word');
       const p=appPos(row); floatText('✨ Слово!',p.x,p.y,'#ffe36b',28); sfx.word();
       row.querySelectorAll('.cell').forEach((c,k)=>setTimeout(()=>burst(c,{n:7,dist:34,size:6,colors:['#ffe36b','#fff','#ffb23d']}),k*45));
     },cells.length*80+150);
@@ -636,6 +717,8 @@ function showTab(tab){
   $$('.tab').forEach(t=>t.classList.toggle('active',t.id==='tab-'+tab));
   $$('#nav [data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
   if(tab==='map') renderMap(); if(tab==='globe') renderGlobe(); if(tab==='prof') renderProfile();
+  if(tab==='rescue') renderRescue(); if(tab==='daily') renderDaily(); if(tab==='quests') renderQuests();
+  updateTop();
 }
 function updateTop(){
   $('#tAv').textContent=S.avatar; $('#tLvl').textContent=S.plvl; $('#tName').textContent=S.name||'Игрок';
@@ -643,7 +726,7 @@ function updateTop(){
   $('#gCoins').textContent=S.coins;
   if(updateTop.last!==undefined && updateTop.last!==S.coins){ $$('.coins').forEach(c=>{c.classList.remove('bump');void c.offsetWidth;c.classList.add('bump');}); }
   updateTop.last=S.coins;
-  $('#giftDot').style.display = S.daily.last!==todayStr() ? 'block':'none';
+  const qd=$('#qDot'); if(qd) qd.style.display = questAttention() ? 'block':'none';
 }
 
 /* =====================================================================
@@ -878,6 +961,8 @@ function renderProfile(){
       <div class="stat"><b>⭐ ${starsTotal()}</b><span>звёзд из ${TOTAL_LEVELS*3}</span></div>
       <div class="stat"><b>${S.stats.words}</b><span>слов разгадано</span></div>
       <div class="stat"><b>${S.stats.mistakes}</b><span>ошибок сделано</span></div>
+      <div class="stat"><b>🚑 ${S.stats.rescued||0}</b><span>спасательных уровней</span></div>
+      <div class="stat"><b>${S.gender==='f'?'👧':'👦'}</b><span>${S.gender==='f'?'девочка':'мальчик'}</span></div>
     </div>
     <div class="byline">Vershbrain · Головоломка для людей<br>Создатель игры — ${CREATOR}</div>`;
   $('#pAv').onclick=pickAvatar; $('#pName').onclick=askName;
@@ -887,10 +972,22 @@ function pickAvatar(){
   $('#modal').querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>{S.avatar=b.dataset.a;save();sfx.tap();closeModal();updateTop();if($('#tab-prof').classList.contains('active'))renderProfile();else if($('#tab-map').classList.contains('active'))renderMap();});
 }
 function askName(first){
-  modal({icon:'✍️',title:first===true?'Как тебя зовут?':'Твоё имя',body:`<p>Так тебя будут видеть в профиле</p><input class="inp" id="nameInp" maxlength="14" placeholder="Имя" value="${(S.name||'').replace(/"/g,'')}">`,
-    buttons:[{text:'Готово',fn:()=>{const v=$('#nameInp')?.value.trim();S.name=v||S.name||'Игрок';save();updateTop();if($('#tab-prof').classList.contains('active'))renderProfile();}}]});
-  // значение читаем до закрытия: переопределим обработчик
-  const btn=$('#modal [data-b]'); btn.onclick=()=>{const v=$('#nameInp').value.trim();S.name=v||S.name||'Игрок';save();sfx.tap();closeModal();updateTop();if($('#tab-prof').classList.contains('active'))renderProfile();if(first===true)enterMain();};
+  let g=S.gender||''; const isFirst=first===true;
+  modal({icon:isFirst?'👋':'✍️',title:isFirst?'Давай знакомиться!':'Профиль',
+    body:`<p>Как тебя зовут?</p><input class="inp" id="nameInp" maxlength="14" placeholder="Имя" value="${(S.name||'').replace(/"/g,'')}">
+      <p style="margin-top:14px">Ты мальчик или девочка?</p>
+      <div class="genderRow"><button class="gBtn ${g==='m'?'on':''}" data-g="m"><span class="ge">👦</span>Мальчик</button><button class="gBtn ${g==='f'?'on':''}" data-g="f"><span class="ge">👧</span>Девочка</button></div>`,
+    buttons:[{text:'Готово ✔',keep:true,fn:()=>{
+      const v=$('#nameInp').value.trim();
+      if(!v && !S.name){ toast('Напиши своё имя'); return; }
+      if(!g){ toast('Выбери: мальчик или девочка'); return; }
+      S.name=v||S.name; S.gender=g;
+      if(isFirst && S.avatar==='🦊') S.avatar=g==='f'?'👧':'👦';
+      save(); sfx.tap(); closeModal(); updateTop();
+      if($('#tab-prof').classList.contains('active')) renderProfile();
+      if(isFirst) enterMain();
+    }}]});
+  $$('#modal .gBtn').forEach(b=>b.onclick=()=>{ g=b.dataset.g; $$('#modal .gBtn').forEach(x=>x.classList.toggle('on',x===b)); sfx.tap(); });
   setTimeout(()=>$('#nameInp')&&$('#nameInp').focus(),50);
 }
 function openSettings(){
@@ -936,7 +1033,7 @@ function importCode(){
 function openGift(){
   const t=todayStr();
   if(S.daily.last===t){ modal({icon:'🎁',title:'Бонус уже получен',body:'<p>Заходи завтра — награда станет больше, если играешь каждый день!</p>',buttons:[{text:'Ок',cls:'blue'}],close:true}); return; }
-  const yesterday=new Date(Date.now()-864e5).toISOString().slice(0,10);
+  const yesterday=new Date(mskNow()-864e5).toISOString().slice(0,10);
   const streak = S.daily.last===yesterday ? S.daily.streak+1 : 1;
   const reward = 30 + Math.min(streak,7)*10;
   modal({icon:'🎁',title:'Ежедневный бонус',body:`<p>Дней подряд: <b>${streak}</b></p><div class="reward"><div class="rw">💵 +${reward}</div></div><p>Чем дольше серия (до 7 дней), тем больше награда.</p>`,
@@ -947,9 +1044,9 @@ function openGift(){
    ИГРА (КРИПТОГРАММА)
    ===================================================================== */
 let G=null;
-const saveGame = () => { if(!G) return; try{localStorage.setItem('vb_game',JSON.stringify({...G,solved:[...G.solved],given:[...G.given],letters:[...G.letters]}))}catch(e){} };
-function loadGame(){ try{const r=JSON.parse(localStorage.getItem('vb_game')||'null'); return r;}catch(e){return null} }
-function clearGame(){ try{localStorage.removeItem('vb_game')}catch(e){} }
+const saveGame = () => { if(!G) return; try{localStorage.setItem(G.daily?'vb_game_d':'vb_game',JSON.stringify({...G,t:Date.now(),solved:[...G.solved],given:[...G.given],letters:[...G.letters]}))}catch(e){} };
+function loadGame(d){ try{return JSON.parse(localStorage.getItem(d?'vb_game_d':'vb_game')||'null');}catch(e){return null} }
+function clearGame(d){ try{localStorage.removeItem(d?'vb_game_d':'vb_game')}catch(e){} }
 
 function newGame(idx){
   const L=LEVELS[idx], rnd=mulberry32(idx*7919+101);
@@ -963,21 +1060,25 @@ function newGame(idx){
   const g={idx,words,map,letters:new Set(letters),given:new Set(given),solved:new Set(given),mistakes:0,allowed:BASE_LIVES,bought:0,wrong:{},sel:null};
   return g;
 }
+const revive = sv => ({...sv,solved:new Set(sv.solved),given:new Set(sv.given),letters:new Set(sv.letters)});
 function startLevel(idx){
   closeModal();
   const sv=loadGame();
-  if(sv && sv.idx===idx){ G={...sv,solved:new Set(sv.solved),given:new Set(sv.given),letters:new Set(sv.letters)}; }
-  else { G=newGame(idx); }
-  if(!G.sel || G.solved.has(G.words[G.sel[0]][G.sel[1]])) G.sel=firstUnsolved();
+  G = (sv && sv.idx===idx) ? revive(sv) : newGame(idx);
   const L=LEVELS[idx];
-  if(!$('#kb').children.length) buildKeyboard();
   $('#gLevel').textContent='Уровень '+(idx+1);
   $('#gTheme').textContent=WORLDS[L.world].emoji+' '+WORLDS[L.world].theme;
+  beginGame();
+}
+function beginGame(){
+  if(!G.sel || G.solved.has(G.words[G.sel[0]][G.sel[1]])) G.sel=firstUnsolved();
+  if(!$('#kb').children.length) buildKeyboard();
   $('#hintCost').textContent=HINT_COST;
   G.combo=0; ensureGameBg(); showView('game'); buildPad(true); refresh(); saveGame();
   if(isWon()) setTimeout(onWin,300);                 // закрыли страницу в момент победы
   else if(G.mistakes>=G.allowed) setTimeout(onLose,300);
 }
+function restartGame(){ const d=G.daily, idx=G.idx; clearGame(d); if(d) startDaily(true); else startLevel(idx); }
 function buildPad(intro){
   const pad=$('#pad'); const maxLen=Math.max(...G.words.map(w=>w.length));
   const inner=Math.min(pad.parentElement.clientWidth||360,500)-24-44;
@@ -1032,7 +1133,7 @@ function guess(letter){
   const flashKey=c=>{ if(key){ key.classList.remove('kok','kno'); void key.offsetWidth; key.classList.add(c); setTimeout(()=>key.classList.remove(c),420); } };
   if(letter===ch){
     const wasDone=wordsDone();
-    G.solved.add(ch); G.combo=(G.combo||0)+1; G.comboFresh=true; sfx.ok(G.combo); vibe(15); flashKey('kok');
+    G.solved.add(ch); G.combo=(G.combo||0)+1; G.comboFresh=true; sfx.ok(G.combo); vibe(15); flashKey('kok'); track('letter'); track('combo',G.combo);
     refresh(); revealFx(ch,wasDone,G.combo);
     if(isWon()){ saveGame(); setTimeout(onWin,900); return; }
     G.sel=nextUnsolved([w,i]); refresh(); saveGame();
@@ -1071,12 +1172,13 @@ function onLose(){
         if(!can){toast('Монеты зарабатываются за пройденные уровни 💵');return;}
         S.coins-=EXTRA_COST; G.allowed+=EXTRA_CROSSES; G.bought++; save(); sfx.coin(); refresh(); saveGame();
       }},
-      {text:'🔄 Начать уровень заново',cls:'blue',fn:()=>{clearGame();startLevel(G.idx);}},
-      {text:'🗺 На карту',cls:'gray',fn:()=>{clearGame();G=null;leaveGame();}}
+      {text:'🔄 Начать уровень заново',cls:'blue',fn:restartGame},
+      {text:G.daily?'🏆 К вызову':'🗺 На карту',cls:'gray',fn:()=>{const d=G.daily;clearGame(d);G=null;leaveGame(d?'daily':'map');}}
     ]});
 }
 function rewardCoins(idx,stars){ return 15+stars*5+Math.floor(idx/50); }
 function onWin(){
+  if(G.daily) return onDailyWin();
   const idx=G.idx, L=LEVELS[idx];
   const stars = G.bought>0 ? 1 : Math.max(1,3-G.mistakes);
   const first=!S.levels[idx], prev=S.levels[idx]?S.levels[idx].stars:0;
@@ -1086,6 +1188,7 @@ function onWin(){
   S.coins+=coins; S.xp+=xp; S.stats.wins++; S.stats.words+=G.words.length;
   let ups=0; while(S.xp>=xpNeed(S.plvl)){ S.xp-=xpNeed(S.plvl); S.plvl++; S.coins+=25; ups++; }
   save(); clearGame(); sfx.win(); vibe([80,40,80,40,160]);
+  track('win'); if(G.mistakes===0&&G.bought===0) track('perfect'); track('stars',stars);
   const last=idx===TOTAL_LEVELS-1, nextW = !last && LEVELS[idx+1].world!==L.world;
   const grade=['','3','4','5'][stars], gtxt=['','Неплохо!','Хорошо!','Отлично!'][stars];
   modal({board:true,title:last?'Ты прошёл всю игру!':`Урок ${idx+1} пройден!`,
@@ -1103,13 +1206,464 @@ function onWin(){
     const g=$('.mcard .grade'); if(g) setTimeout(()=>burst(g,{n:14,dist:52,size:8,colors:['#ff8d8d','#ffd1d1','#fff']}),700);
   },250);
 }
-function leaveGame(){ closeModal(); showView('main'); showTab('map'); updateTop(); }
+function leaveGame(tab){ closeModal(); showView('main'); showTab(typeof tab==='string'?tab:'map'); updateTop(); }
 function pauseGame(){
   if($('#modal').classList.contains('show')) return;
   modal({icon:'⏸',title:'Пауза',buttons:[
     {text:'▶ Продолжить'},
-    {text:'🔄 Начать заново',cls:'blue',fn:()=>{clearGame();startLevel(G.idx);}},
-    {text:'🗺 На карту',cls:'gray',fn:()=>{saveGame();G=null;leaveGame();}}]});
+    {text:'🔄 Начать заново',cls:'blue',fn:restartGame},
+    {text:G.daily?'🏆 К вызову':'🗺 На карту',cls:'gray',fn:()=>{const d=G.daily;saveGame();G=null;leaveGame(d?'daily':'map');}}]});
+}
+
+
+/* =====================================================================
+   ЕЖЕДНЕВНОЕ: ИЗМЕНЕНИЕ ДНЯ, КВЕСТЫ, ВЫЗОВ
+   ===================================================================== */
+const heroEmoji = () => S.gender==='f' ? '👧' : '👦';
+function gainXp(n){ S.xp+=n; let ups=0; while(S.xp>=xpNeed(S.plvl)){ S.xp-=xpNeed(S.plvl); S.plvl++; S.coins+=25; ups++; } return ups; }
+
+const QUEST_TYPES=[
+ {id:'win',ev:'win',ico:'🗺️',min:2,max:4,txt:n=>`Пройди ${n} ${n<5?'уровня':'уровней'} на карте`,rw:n=>18+n*8},
+ {id:'letter',ev:'letter',ico:'🔤',min:25,max:50,txt:n=>`Угадай ${n} букв`,rw:n=>Math.round(15+n*0.7)},
+ {id:'combo',ev:'combo',ico:'🔥',min:4,max:7,txt:n=>`Набери комбо x${n} подряд`,rw:n=>20+n*4},
+ {id:'perfect',ev:'perfect',ico:'💎',min:1,max:1,txt:()=>'Пройди уровень без единой ошибки',rw:()=>35},
+ {id:'word',ev:'word',ico:'📝',min:6,max:12,txt:n=>`Собери ${n} слов целиком`,rw:n=>15+n*3},
+ {id:'rescue',ev:'rescue',ico:'🚑',min:2,max:4,txt:n=>`Спаси людей: пройди ${n} ${n<5?'уровня':'уровней'}`,rw:n=>20+n*8},
+ {id:'daily',ev:'daily',ico:'🏆',min:1,max:1,txt:()=>'Пройди ежедневный вызов',rw:()=>45},
+ {id:'stars',ev:'stars',ico:'⭐',min:4,max:8,txt:n=>`Заработай ${n} звёзд`,rw:n=>15+n*4}
+];
+const QUEST_BONUS=50, DAILY_REWARD={coins:90,xp:120};
+function genQuests(){
+  const rnd=mulberry32(dayNum()*104729+11), types=shuffle(QUEST_TYPES.slice(),rnd).slice(0,4);
+  return types.map(t=>{ const need=t.min+Math.floor(rnd()*(t.max-t.min+1)); return {id:t.id,need,prog:0,reward:t.rw(need),claimed:false}; });
+}
+// в 00:00 по Москве всё обновляется: квесты, уровни спасения, ежедневный вызов
+function ensureDay(){
+  const k=dayKey(); let ch=false;
+  if(S.q.day!==k || !S.q.list.length){ S.q={day:k,list:genQuests(),bonus:false}; ch=true; }
+  if(S.rescue.day!==k){ S.rescue={day:k,done:Array(10).fill(false),stars:Array(10).fill(0),bonus:false}; ch=true; }
+  if(S.dly.day!==k){ S.dly={day:k,done:false}; ch=true; }
+  if(ch) save();
+}
+function track(ev,n){
+  ensureDay(); n=n||1; let hit=false;
+  S.q.list.forEach(q=>{
+    const t=QUEST_TYPES.find(x=>x.id===q.id); if(t.ev!==ev || q.prog>=q.need) return;
+    q.prog = ev==='combo' ? Math.min(q.need,Math.max(q.prog,n)) : Math.min(q.need,q.prog+n);
+    if(q.prog>=q.need) hit=true;
+  });
+  if(hit){ toast('📜 Квест выполнен! Забери награду во вкладке «Квесты»'); sfx.coin(); }
+  save(); updateTop();
+}
+function questAttention(){
+  ensureDay();
+  return S.daily.last!==dayKey() || S.q.list.some(q=>q.prog>=q.need&&!q.claimed) || (S.q.list.every(q=>q.claimed)&&!S.q.bonus);
+}
+function renderQuests(){
+  ensureDay();
+  const giftOk=S.daily.last!==dayKey();
+  let h=`<div class="qHead"><b class="t">📜 Квесты на сегодня</b>Обновятся через <b class="cd">${fmtHMS(msToMidnight())}</b></div>
+    <div class="qCard"><div class="qIco">🎁</div><div class="qMid"><b>Ежедневный подарок</b><small>${giftOk?'Забери монеты за вход в игру':'Уже получен — завтра будет новый'}</small></div><button class="btn orange sm" id="qGift" ${giftOk?'':'disabled'}>${giftOk?'Забрать':'✔'}</button></div>`;
+  S.q.list.forEach((q,i)=>{
+    const t=QUEST_TYPES.find(x=>x.id===q.id), ready=q.prog>=q.need;
+    h+=`<div class="qCard ${q.claimed?'fin':''}"><div class="qIco">${t.ico}</div><div class="qMid"><b>${t.txt(q.need)}</b><small>${q.prog}/${q.need} · награда 💵 ${q.reward}</small><div class="qBar"><i style="width:${q.prog/q.need*100}%"></i></div></div>
+      <button class="btn ${ready&&!q.claimed?'green':'gray'} sm" data-q="${i}" ${ready&&!q.claimed?'':'disabled'}>${q.claimed?'✔':ready?'Забрать':'🔒'}</button></div>`;
+  });
+  const all=S.q.list.every(q=>q.claimed);
+  h+=`<div class="qCard ${S.q.bonus?'fin':''}"><div class="qIco">🎉</div><div class="qMid"><b>Все квесты дня</b><small>Выполни и забери все 4 — получишь бонус 💵 ${QUEST_BONUS}</small></div><button class="btn orange sm" id="qBonus" ${all&&!S.q.bonus?'':'disabled'}>${S.q.bonus?'✔':all?'Забрать':'🔒'}</button></div>`;
+  $('#questScroll').innerHTML=h;
+  $('#qGift').onclick=openGiftFromQuests;
+  $$('#questScroll [data-q]').forEach(b=>b.onclick=()=>claimQuest(+b.dataset.q));
+  $('#qBonus').onclick=()=>{ if(S.q.bonus) return; S.q.bonus=true; S.coins+=QUEST_BONUS; save(); sfx.coin(); burst($('#qBonus'),{n:16,dist:60}); updateTop(); renderQuests(); };
+}
+function openGiftFromQuests(){
+  const t=dayKey(); if(S.daily.last===t) return;
+  const yesterday=new Date(mskNow()-864e5).toISOString().slice(0,10);
+  const streak = S.daily.last===yesterday ? S.daily.streak+1 : 1, reward = 30 + Math.min(streak,7)*10;
+  S.daily={last:t,streak}; S.coins+=reward; save(); sfx.coin(); burst($('#qGift'),{n:14,dist:56});
+  toast(`🎁 Подарок: +${reward} 💵 · серия ${streak} дн.`); updateTop(); renderQuests();
+}
+function claimQuest(i){
+  const q=S.q.list[i]; if(!q||q.claimed||q.prog<q.need) return;
+  q.claimed=true; S.coins+=q.reward; save(); sfx.coin(); burst($(`#questScroll [data-q="${i}"]`),{n:14,dist:56}); updateTop(); renderQuests();
+}
+
+/* ---------- ежедневный вызов: сложный уровень с буквами ---------- */
+function dailyWords(){
+  const rnd=mulberry32(dayNum()*7717+3), pool=[];
+  THEME_WORDS.forEach(a=>a.forEach(w=>{ if(w.length>=9&&w.length<=13) pool.push(w); }));
+  return shuffle(pool,rnd).slice(0,7);
+}
+function newDailyGame(){
+  const rnd=mulberry32(dayNum()*7717+9), words=dailyWords(), letters=[...new Set(words.join('').split(''))];
+  const nums=shuffle(Array.from({length:ALPHA.length},(_,i)=>i+1),rnd), map={}; ALPHA.split('').forEach((ch,i)=>map[ch]=nums[i]);
+  const reveal=Math.max(2,Math.min(Math.round(letters.length*0.1),letters.length-3));
+  const given=shuffle(letters.slice(),rnd).slice(0,reveal);
+  return {idx:-1,daily:true,dayKey:dayKey(),words,map,letters:new Set(letters),given:new Set(given),solved:new Set(given),mistakes:0,allowed:BASE_LIVES,bought:0,wrong:{},sel:null};
+}
+function startDaily(fresh){
+  closeModal(); ensureDay();
+  if(S.dly.done){ toast('Сегодняшний вызов уже пройден 🏆'); return; }
+  const sv=loadGame(true);
+  G = (!fresh && sv && sv.dayKey===dayKey()) ? revive(sv) : newDailyGame();
+  $('#gLevel').textContent='Ежедневный вызов'; $('#gTheme').textContent='🏆 Сложно · награда 💵 '+DAILY_REWARD.coins;
+  beginGame();
+}
+function onDailyWin(){
+  const stars=G.bought>0?1:Math.max(1,3-G.mistakes);
+  S.dly={day:dayKey(),done:true}; S.coins+=DAILY_REWARD.coins; const ups=gainXp(DAILY_REWARD.xp);
+  S.stats.wins++; S.stats.words+=G.words.length;
+  save(); clearGame(true); sfx.win(); vibe([80,40,80,40,160]); track('daily'); track('stars',stars);
+  modal({board:true,title:'Вызов пройден!',
+    body:`<div class="gradeRow"><div class="grade">5+</div><div class="gradeTxt">Блестяще!<small>ежедневный вызов</small></div></div>
+      <div class="reward"><div class="rw">💵 +<b data-n="${DAILY_REWARD.coins}">0</b></div><div class="rw">✨ +<b data-n="${DAILY_REWARD.xp}">0</b> опыта</div></div>
+      ${ups?`<div class="lvlup">🎖 Новый уровень игрока: <b>${S.plvl}</b> · «${titleOf(S.plvl)}»<br>Бонус +${25*ups} 💵</div>`:''}
+      <p>Завтра в 00:00 по Москве будет новый вызов.</p>`,
+    buttons:[{text:'🏆 Отлично!',fn:()=>{G=null;leaveGame('daily');}}]});
+  updateTop();
+  setTimeout(()=>{ $$('.mcard [data-n]').forEach(el=>countUp(el,+el.dataset.n)); const g=$('.mcard .grade'); if(g) burst(g,{n:18,dist:60,size:9}); },300);
+}
+function renderDaily(){
+  ensureDay();
+  $('#dailyScroll').innerHTML=`<div class="dCard"><div class="dTrophy">🏆</div><h2>Ежедневный вызов</h2>
+    <p>7 длинных слов, почти все буквы закрыты и всего 3 ошибки. Одна попытка в день — собери награду!</p>
+    <div class="dRew"><div class="rw">💵 +${DAILY_REWARD.coins}</div><div class="rw">✨ +${DAILY_REWARD.xp}</div></div>
+    ${S.dly.done?'<div class="dDone">✅ Сегодня пройдено!</div>':'<button class="btn orange big" id="dPlay">▶ Начать вызов</button>'}
+    <div class="dCd">Новый вызов через <b class="cd">${fmtHMS(msToMidnight())}</b></div></div>`;
+  const b=$('#dPlay'); if(b) b.onclick=()=>{ sfx.tap(); startDaily(); };
+}
+
+/* =====================================================================
+   РЕЖИМ «СПАСИ ЛЮДЕЙ»: вытаскивай булавки, побеждай училку, спасай друзей
+   ===================================================================== */
+/* Движок режима «Спаси людей»: клеточная физика.
+   Один и тот же код работает в игре (браузер) и в генераторе уровней (Node). */
+var RS = (function(){
+  var EMPTY=0, WALL=1, PIN=2, INK=3, ENT=100;
+
+  function isChar(e){ return e.t==='H' || e.t==='F' || e.t==='T'; }
+
+  // rows: массив строк. # стена, . пусто, I чернила, H герой, F друг, T училка, B книги, * звезда,
+  // a..h — клетки булавок (одна буква = одна булавка)
+  function create(rows){
+    var H=rows.length, W=rows[0].length, g=[], ents=[], pins=[], mv=[], fTotal=0, x, y, ch;
+    for(y=0;y<H;y++){
+      g.push([]); mv.push([]);
+      for(x=0;x<W;x++){
+        mv[y].push(0); ch=rows[y].charAt(x);
+        if(ch==='#') g[y].push(WALL);
+        else if(ch==='I') g[y].push(INK);
+        else if(ch==='H'||ch==='F'||ch==='T'||ch==='B'||ch==='*'){
+          ents.push({t:ch,x:x,y:y,px:x,py:y,alive:1,act:0});
+          g[y].push(ENT+ents.length-1);
+          if(ch==='F') fTotal++;
+        } else if(ch>='a' && ch<='h'){
+          var id=ch.charCodeAt(0)-97;
+          while(pins.length<=id) pins.push({cells:[],pulled:false});
+          pins[id].cells.push([x,y]);
+          g[y].push(PIN);
+        } else g[y].push(EMPTY);
+      }
+    }
+    return {W:W,H:H,g:g,ents:ents,pins:pins,mv:mv,tick:0,heroDead:false,tDead:false,fDead:0,fTotal:fTotal,stars:0,events:[]};
+  }
+
+  function clone(s){
+    var n={W:s.W,H:s.H,tick:s.tick,heroDead:s.heroDead,tDead:s.tDead,fDead:s.fDead,fTotal:s.fTotal,stars:s.stars,events:[]}, y;
+    n.g=[]; n.mv=[];
+    for(y=0;y<s.H;y++){ n.g.push(s.g[y].slice()); n.mv.push(s.mv[y].slice()); }
+    n.ents=s.ents.map(function(e){return {t:e.t,x:e.x,y:e.y,px:e.px,py:e.py,alive:e.alive,act:e.act};});
+    n.pins=s.pins.map(function(p){return {cells:p.cells,pulled:p.pulled};});
+    return n;
+  }
+
+  function kill(s,e){
+    e.alive=0;
+    if(e.t==='H') s.heroDead=true; else if(e.t==='F') s.fDead++; else if(e.t==='T') s.tDead=true;
+    s.events.push({k:'dead',e:e});
+  }
+  function moveEnt(s,e,nx,ny){
+    s.g[e.y][e.x]=EMPTY; e.x=nx; e.y=ny; s.g[ny][nx]=ENT+s.ents.indexOf(e);
+  }
+
+  function pull(s,id){
+    var p=s.pins[id]; if(!p||p.pulled) return false;
+    p.pulled=true;
+    for(var i=0;i<p.cells.length;i++) s.g[p.cells[i][1]][p.cells[i][0]]=EMPTY;
+    s.events.push({k:'pull',id:id});
+    return true;
+  }
+
+  // один шаг физики; возвращает true, если что-то изменилось
+  function tick(s){
+    var W=s.W,H=s.H,g=s.g,mv=s.mv,ch=false,x,y,i,c,e,below,o,d,nx,t,dir,k;
+    s.tick++;
+    for(y=0;y<H;y++) for(x=0;x<W;x++) mv[y][x]=0;
+    for(y=H-2;y>=1;y--){
+      dir=((s.tick+y)&1)?1:-1;
+      for(i=1;i<=W-2;i++){
+        x=dir>0?i:W-1-i;
+        if(mv[y][x]) continue;
+        c=g[y][x];
+        if(c>=ENT){
+          e=s.ents[c-ENT]; if(!e.alive) continue;
+          below=g[y+1][x];
+          if(below===EMPTY){ moveEnt(s,e,x,y+1); mv[y+1][x]=1; e.act=1; ch=true; }
+          else if(below===INK){
+            if(isChar(e)){ kill(s,e); g[y][x]=EMPTY; }
+            else { g[y][x]=INK; g[y+1][x]=c; e.y=y+1; mv[y+1][x]=1; e.act=0; }
+            ch=true;
+          }
+          else if(below>=ENT){
+            o=s.ents[below-ENT];
+            if(e.t==='B' && e.act && isChar(o) && o.alive){ kill(s,o); moveEnt(s,e,x,y+1); mv[y+1][x]=1; ch=true; }
+            else if(e.t==='*' && (o.t==='H'||o.t==='F') && o.alive){ e.alive=0; g[y][x]=EMPTY; s.stars++; s.events.push({k:'star',e:e}); ch=true; }
+            else e.act=0;
+          }
+          else e.act=0;
+        } else if(c===INK){
+          below=g[y+1][x];
+          if(below===EMPTY){ g[y][x]=EMPTY; g[y+1][x]=INK; mv[y+1][x]=1; ch=true; }
+          else if(below>=ENT && isChar(s.ents[below-ENT]) && s.ents[below-ENT].alive){
+            kill(s,s.ents[below-ENT]); g[y][x]=EMPTY; g[y+1][x]=INK; mv[y+1][x]=1; ch=true;
+          } else if(y>0 && g[y-1][x]===INK){
+            // в сторону чернила растекаются, только если сверху на них давит столбец (иначе вечное дрожание)
+            d=(((s.tick+x)&1)?1:-1);
+            for(k=0;k<2;k++){
+              nx=x+(k?-d:d); t=g[y][nx];
+              if(t===EMPTY){ g[y][x]=EMPTY; g[y][nx]=INK; mv[y][nx]=1; ch=true; break; }
+              else if(t>=ENT && isChar(s.ents[t-ENT]) && s.ents[t-ENT].alive){
+                kill(s,s.ents[t-ENT]); g[y][x]=EMPTY; g[y][nx]=INK; mv[y][nx]=1; ch=true; break;
+              }
+            }
+          }
+        }
+      }
+    }
+    return ch;
+  }
+
+  // 'lose' | 'win' | null  (win только когда всё успокоилось)
+  function status(s,settled){
+    if(s.heroDead||s.fDead>0) return 'lose';
+    if(s.tDead && settled) return 'win';
+    return null;
+  }
+
+  // дать всему «осесть»
+  function settle(s,maxT){
+    var quiet=0,i;
+    for(i=0;i<(maxT||90) && quiet<2;i++){
+      if(tick(s)) quiet=0; else quiet++;
+      if(s.heroDead||s.fDead>0) return;
+    }
+  }
+
+  // зеркало уровня по горизонтали
+  function mirror(rows){
+    return rows.map(function(r){ return r.split('').reverse().join(''); });
+  }
+
+  return {create:create,clone:clone,pull:pull,tick:tick,status:status,settle:settle,mirror:mirror,isChar:isChar,
+          EMPTY:EMPTY,WALL:WALL,PIN:PIN,INK:INK,ENT:ENT};
+})();
+if(typeof module!=='undefined') module.exports=RS;
+
+const RESCUE_POOL = ["#########/#...#...#/#.*.#F..#/#########/#...#...#/#.*T#..B#/#aaa#bbb#/#.I.#..H#/#III#..F#/#########|9|1", "#########/#...#...#/#..B#.HF#/#aaa#bbb#/#...#...#/#...#III#/#####ccc#/#...#...#/#.F.#.T*#/#########|9.7|1", "#########/#...c..I#/#..T#III#/#aaa#####/#I..#...#/#*II#..F#/#bbb#####/#..F#...#/#..B#H..#/#########|9.7|1", "#########/#...#..I#/#...#III#/#####aaa#/#.I.#...#/#IIIc.BT#/#bbb#####/#...d...#/#H..d..F#/#########|10.5|1", "#########/#..I#...#/#II*#...#/#aaa#bbb#/#...#...#/#H..#BF.#/#ccc#ddd#/#...#T..#/#...#B*.#/#########|10.5|1", "#########/#...#...#/#..T#...#/#aaa#####/#I.I#...#/#III#.B.#/#bbb#ccc#/#...d...#/#FFHd...#/#########|10.5|1", "#########/#...#.II#/#F..#II*#/#####aaa#/#...d...#/#.B.#T..#/#bbb#ccc#/#...#...#/#.H.#...#/#########|10.5|1", "#########/#...#...#/#.II#IBI#/#aaa#bbb#/#...#...#/#...#..T#/#####ccc#/#...#...#/#...dFH.#/#########|11.1|1", "#########/#...#II.#/#..B#BII#/#aaa#bbb#/#...#...#/#.F.#.T.#/#ccc#ddd#/#...#...#/#...#..H#/#########|11.1|1", "#########/#I.I#...#/#III#F..#/#aaa#bbb#/#...#...#/#.B.#T..#/#ccc#ddd#/#...#I..#/#...#*HI#/#########|11.1|1", "#########/#...#...#/#H..#III#/#aaa#bbb#/#...d...#/#F.Bd..T#/#####ccc#/#...#.F.#/#...#.B*#/#########|11.1|1", "#########/#...#...#/#..B#..*#/#aaa#bbb#/#...#.II#/#.H.#I*I#/#ccc#ddd#/#...#...#/#F..#..T#/#########|11.2|1", "#########/#...#...#/#H..#III#/#aaa#bbb#/#...#...#/#..B#T*.#/#ccc#ddd#/#...e...#/#.*F#.B.#/#########|11.4|1", "#########/#.II#...#/#III#...#/#aaa#bbb#/#...#...#/#IIIeB*.#/#ccc#ddd#/#...#...#/#..H#TF.#/#########|11.4|1", "#########/#...#...#/#F*B#*..#/#aaa#bbb#/#...#I..#/#.HT#III#/#ccc#ddd#/#I.Ie...#/#III#...#/#########|11.4|1", "#########/#...#...#/#...#..T#/#aaa#bbb#/#...d.I.#/#...#F*I#/#####ccc#/#...e..H#/#.*.eB.F#/#########|11.4|1", "#########/#...c..B#/#..Fc..H#/#aaa#####/#.I.d...#/#IIId..T#/#####bbb#/#...e...#/#...#IBI#/#########|11.4|1", "#########/#..I#...#/#IB*#H..#/#####aaa#/#...dI..#/#.F*dBII#/#bbb#ccc#/#...#...#/#...e..T#/#########|11.4|1", "#########/#...#...#/#...#F..#/#####aaa#/#...d..B#/#F..d..T#/#bbb#ccc#/#...e...#/#III#.H.#/#########|11.4|1", "#########/#...d...#/#F.Bd*B.#/#aaa#bbb#/#.IIe...#/#IIIeT..#/#####ccc#/#...#...#/#...#IIH#/#########|11.4|1", "#########/#...d...#/#...d.HF#/#####aaa#/#...#III#/#.B.#III#/#bbb#ccc#/#...e...#/#...eT..#/#########|11.4|1", "#########/#...d...#/#B.Td...#/#aaa#bbb#/#II.e...#/#IIIe.*.#/#ccc#####/#...#..*#/#..H#F.B#/#########|11.4|1", "#########/#...#...#/#.*F#.T.#/#aaa#bbb#/#HII#...#/#BB*dIII#/#ccc#####/#...#...#/#...e...#/#########|11.4|1", "#########/#II.#...#/#IIIc*.F#/#aaa#####/#H..#...#/#BIId..*#/#bbb#####/#...#...#/#T..e...#/#########|11.4|1", "#########/#H..#...#/#BF.#...#/#aaa#bbb#/#I.I#...#/#IIIe...#/#ccc#ddd#/#...#...#/#..T#...#/#########|11.4|1", "#########/#...#...#/#...d.F.#/#aaa#bbb#/#...eI.B#/#T..#*IB#/#ccc#####/#.II#...#/#III#H..#/#########|11.4|1", "#########/#...#...#/#.B.#...#/#aaa#bbb#/#...#...#/#HT.#F.*#/#ccc#ddd#/#...#...#/#I.I#...#/#eee#####/#II.#...#/#III#*..#/#########|11.4|1", "#########/#...#...#/#...#H.B#/#####aaa#/#...#II.#/#IIFdIII#/#bbb#ccc#/#...e...#/#.T.e.*.#/#########|11.4|1", "#########/#...d...#/#..T#HB.#/#aaa#bbb#/#...#...#/#III#I.I#/#####ccc#/#...e...#/#..FeBF.#/#########|11.4|1", "#########/#...#...#/#...d.T.#/#aaa#bbb#/#...#...#/#..B#HII#/#ccc#####/#...e...#/#..Fe*..#/#########|11.4|1", "#########/#...#...#/#...d*.*#/#####aaa#/#...#...#/#.B.#.II#/#bbb#ccc#/#...#...#/#.TFe.H.#/#########|11.4|1", "#########/#...c...#/#..*#F..#/#####aaa#/#...dIII#/#...dIII#/#####bbb#/#...#...#/#H..e.BT#/#########|11.4|1", "#########/#...#.II#/#...#III#/#aaa#bbb#/#...d...#/#I.I#TB.#/#####ccc#/#...#...#/#...e.FH#/#########|11.4|1", "#########/#...#...#/#...e.HF#/#aaa#bbb#/#.II#...#/#IB*#.*.#/#ccc#ddd#/#...fI..#/#.T.#BII#/#########|11.8|1", "#########/#...d...#/#.B.#T..#/#aaa#bbb#/#...e...#/#...#IIF#/#ccc#####/#...f...#/#FH.f...#/#########|11.8|1", "#########/#...#...#/#...#.B.#/#aaa#####/#I.I#...#/#BII#...#/#bbb#####/#...e...#/#...#FII#/#ccc#ddd#/#...f.T.#/#H..f.*.#/#########|11.8|1", "#########/#...#...#/#...#.H.#/#aaa#bbb#/#..I#...#/#IIIe...#/#ccc#ddd#/#...#III#/#..T#IIB#/#########/#...f...#/#...f.F.#/#########|11.8|1", "#########/#...#.B.#/#...#.*H#/#aaa#bbb#/#...#...#/#...#...#/#ccc#ddd#/#...f...#/#I.If.F.#/#eee#####/#...#...#/#..T#.BF#/#########|11.8|1", "#########/#...#...#/#...#*.H#/#aaa#bbb#/#.F.e...#/#IBI#...#/#ccc#ddd#/#...f...#/#.T.fIII#/#########|11.8|1", "#########/#...e...#/#.HF#...#/#aaa#bbb#/#...f...#/#...fBB.#/#ccc#ddd#/#III#...#/#III#T..#/#########|11.8|1", "#########/#.B.#...#/#.F.#III#/#aaa#bbb#/#III#...#/#IIB#H..#/#ccc#ddd#/#...#...#/#T..#*..#/#########|12|1", "#########/#...d...#/#.H.#...#/#aaa#####/#...#...#/#II.eB.F#/#bbb#ccc#/#...f...#/#...fT.B#/#########|12.3|1", "#########/#...e...#/#FH.#.B.#/#aaa#bbb#/#...#...#/#II.#...#/#ccc#ddd#/#.*.#...#/#ITIf...#/#########|12.3|1", "#########/#II.#...#/#*IIeB..#/#aaa#bbb#/#...#...#/#.FF#T.*#/#ccc#ddd#/#...#..B#/#...f..H#/#########|12.3|1", "#########/#F..e...#/#H..eIII#/#aaa#bbb#/#III#...#/#II*#*.B#/#ccc#ddd#/#...f...#/#...#..T#/#########|12.3|1", "#########/#...e...#/#FII#.II#/#aaa#bbb#/#...#...#/#B.Bf.H*#/#ccc#ddd#/#...#...#/#..T#...#/#########|12.3|1", "#########/#...e...#/#.*Be...#/#aaa#bbb#/#...f...#/#.FHf..T#/#ccc#ddd#/#...#III#/#...#III#/#########|12.3|1", "#########/#...#...#/#...e..T#/#aaa#bbb#/#...fI.I#/#..HfIIB#/#ccc#ddd#/#...#...#/#.*F#.F.#/#########|12.3|1", "#########/#...e...#/#BT.e.*.#/#aaa#bbb#/#.II#...#/#IIB#..F#/#ccc#ddd#/#.I.#...#/#H*If...#/#########|12.3|1", "#########/#...d...#/#...#..H#/#####aaa#/#...#III#/#.FBeIII#/#bbb#ccc#/#...f...#/#..*f.TB#/#########|12.3|1", "#########/#...#...#/#HIIe...#/#aaa#bbb#/#...f..I#/#B..fIII#/#ccc#ddd#/#...#...#/#T.B#.F.#/#########|12.3|1", "#########/#...e.II#/#*..eIBI#/#aaa#bbb#/#...#...#/#.HF#...#/#ccc#####/#...f...#/#.II#..*#/#ddd#####/#...#...#/#..T#...#/#########|12.3|1", "#########/#...d...#/#II.#...#/#aaa#bbb#/#...e...#/#*T.#..F#/#####ccc#/#...f...#/#..BfHII#/#########|12.3|1", "#########/#...#...#/#...fBT.#/#aaa#bbb#/#...#.I.#/#...#III#/#ccc#####/#...#...#/#...#..F#/#ddd#eee#/#...#...#/#..H#.II#/#########|12.3|1", "#########/#...d...#/#...d..F#/#aaa#####/#...#...#/#H..#..B#/#bbb#####/#...e...#/#IIIeT..#/#####ccc#/#...f...#/#...fIII#/#########|12.3|1", "#########/#...#...#/#B.*e...#/#aaa#bbb#/#...f...#/#..Hf.T.#/#ccc#ddd#/#...#I..#/#FII#III#/#########|12.3|1", "#########/#...#...#/#F.*#...#/#aaa#bbb#/#...eIII#/#B..#III#/#ccc#ddd#/#...f...#/#H..#T.*#/#########|12.3|1", "#########/#...#.*.#/#HF.#.BB#/#aaa#bbb#/#II.#...#/#IIIeT.*#/#ccc#ddd#/#...f...#/#...fIII#/#########|12.3|1", "#########/#...d...#/#...#T..#/#aaa#bbb#/#F..e.II#/#B*F#III#/#####ccc#/#IIIf...#/#IIBfH..#/#########|12.3|1", "#########/#...d...#/#.B.#ITI#/#aaa#bbb#/#...#.II#/#...eIII#/#####ccc#/#...f...#/#..H#..F#/#########|12.3|1", "#########/#...#...#/#F..#...#/#aaa#bbb#/#...#...#/#.IIeIII#/#ccc#ddd#/#..B#...#/#.H*f*T.#/#########|12.3|1", "#########/#...d...#/#*F.dHB.#/#aaa#####/#I..e...#/#*II#...#/#bbb#ccc#/#...#...#/#B.Tf...#/#########|12.3|1", "#########/#.B.#III#/#FT.eIBI#/#aaa#bbb#/#...f...#/#...#III#/#ccc#ddd#/#...#...#/#...#H..#/#########|12.3|1", "#########/#...d...#/#H.B#.T.#/#aaa#bbb#/#..FeI.I#/#..B#*II#/#ccc#####/#...f...#/#...f...#/#########|12.3|1", "#########/#...e...#/#.B.eT.B#/#aaa#bbb#/#...#I..#/#..H#III#/#ccc#ddd#/#...f...#/#..Ff..F#/#########|12.3|1", "#########/#...#...#/#...#.F.#/#aaa#bbb#/#...eII.#/#H..#BII#/#ccc#ddd#/#...f...#/#.B.fT..#/#########|12.3|1", "#########/#..I#...#/#II*#H..#/#aaa#bbb#/#...#...#/#...f...#/#ccc#####/#...#...#/#..T#..B#/#ddd#eee#/#...#...#/#III#..F#/#########|12.3|1", "#########/#...#...#/#.B.#T.B#/#aaa#bbb#/#...e..I#/#...eIII#/#ccc#ddd#/#...f.F.#/#IIIf*H.#/#########|12.3|1", "#########/#...e.I.#/#...eIBI#/#aaa#bbb#/#...f...#/#...#BT.#/#ccc#ddd#/#...#...#/#*II#HF*#/#########|12.3|1", "#########/#..B#...#/#H.Fd...#/#aaa#####/#...e...#/#...e..T#/#bbb#ccc#/#...#III#/#...fIII#/#########|12.3|1", "#########/#...#...#/#BF.#...#/#aaa#bbb#/#...e...#/#H..eIII#/#ccc#ddd#/#...#...#/#...f..T#/#########|12.3|1", "#########/#.IIe...#/#IIIeF..#/#aaa#bbb#/#..I#...#/#FII#B..#/#ccc#ddd#/#...#...#/#.B.fTH.#/#########|12.3|1", "#########/#...#.II#/#...#III#/#####aaa#/#...#...#/#F..#.T.#/#bbb#ccc#/#..Id...#/#IIB#.H.#/#########|12.3|1", "#########/#.B.d...#/#HT.d...#/#aaa#bbb#/#...#...#/#...eIII#/#ccc#####/#...#...#/#I.I#..F#/#########|12.5|1", "#########/#...d...#/#III#...#/#aaa#bbb#/#...#III#/#*T*#IBI#/#ccc#####/#...#...#/#.H.e.BF#/#########|12.5|1", "#########/#...#...#/#.BF#...#/#aaa#bbb#/#.B.d...#/#*T*d..H#/#ccc#####/#I.Ie...#/#IIIe.F.#/#########|12.5|1", "#########/#...d...#/#IIIdI.I#/#####aaa#/#...#...#/#B..#T..#/#bbb#ccc#/#...e...#/#..HeF..#/#########|12.5|1", "#########/#...#.II#/#.H.#III#/#aaa#bbb#/#...e...#/#.*.#T..#/#ccc#ddd#/#...#...#/#*..#.FB#/#########|12.5|1", "#########/#...#...#/#B.Fe..T#/#aaa#bbb#/#...#I..#/#HII#III#/#ccc#ddd#/#.*.#...#/#.*F#...#/#########|12.8|1", "#########/#...#...#/#...#..F#/#####aaa#/#...dIII#/#T.Bd*II#/#bbb#ccc#/#II.#...#/#IIIe..H#/#########|12.8|1", "#########/#...#...#/#...#FII#/#####aaa#/#...d..I#/#..B#III#/#bbb#ccc#/#H..e...#/#B.T#..F#/#########|12.8|1", "#########/#..*d.I.#/#IIB#III#/#aaa#bbb#/#...#..B#/#T..#H.F#/#####ccc#/#...e...#/#..*e...#/#########|12.8|1", "#########/#...#..B#/#...#..F#/#aaa#bbb#/#III#...#/#*BIe..T#/#ccc#ddd#/#...#III#/#.H.#II*#/#########|12.8|1", "#########/#...#...#/#B..#III#/#aaa#bbb#/#...#...#/#...#B..#/#ccc#ddd#/#...#...#/#FH.#.T.#/#########|13|2", "#########/#...#..I#/#.B.#IIB#/#aaa#bbb#/#...#...#/#...#..T#/#ccc#ddd#/#...#...#/#IHIe..F#/#########|13|1", "#########/#.F.#...#/#.B.#T.B#/#aaa#bbb#/#...#...#/#...#...#/#ccc#ddd#/#I..#III#/#IIH#I*I#/#########|13|2", "#########/#...#...#/#..FeH..#/#aaa#bbb#/#III#II.#/#II*#III#/#ccc#ddd#/#...f...#/#.B.#.T*#/#########|13.7|1", "#########/#...#..B#/#.F.#..T#/#aaa#bbb#/#...e...#/#IIIeH..#/#ccc#ddd#/#...fI..#/#...fIII#/#########|13.7|1", "#########/#...#...#/#.F.eIII#/#aaa#bbb#/#...#.T.#/#*II#.B.#/#ccc#ddd#/#...#...#/#..Hf...#/#########|13.7|1", "#########/#...d...#/#...#.T.#/#####aaa#/#...eIII#/#IIIeBII#/#bbb#ccc#/#...f...#/#..FfF.H#/#########|13.7|1", "#########/#...e...#/#F..#T..#/#aaa#bbb#/#I..f.I.#/#IIF#III#/#ccc#ddd#/#...#...#/#...#.HB#/#########|13.7|1", "#########/#..F#...#/#..*e.H.#/#aaa#bbb#/#...f...#/#...fT..#/#ccc#ddd#/#...#III#/#F.B#III#/#########|13.8|1", "#########/#...#III#/#...dIII#/#aaa#bbb#/#.*.e...#/#.*.#..T#/#####ccc#/#...#...#/#B.Hf.FF#/#########|13.8|1", "#########/#...e.II#/#B..eIII#/#aaa#bbb#/#...#...#/#...#*TB#/#ccc#ddd#/#...f...#/#...fHF.#/#########|13.8|1", "#########/#...e...#/#F..#...#/#aaa#bbb#/#...#...#/#..T#..B#/#ccc#ddd#/#...#..*#/#IIIfH.*#/#########|13.8|1", "#########/#...#II.#/#...#III#/#aaa#bbb#/#...e...#/#...eT..#/#ccc#ddd#/#...f...#/#.BFf..H#/#########|13.8|1", "#########/#..I#...#/#III#...#/#aaa#bbb#/#...e...#/#T..e...#/#ccc#ddd#/#...f...#/#H..#B.F#/#########|13.8|1", "#########/#...#...#/#...#...#/#aaa#bbb#/#...#...#/#HB.#III#/#####ccc#/#...#...#/#...#..T#/#ddd#eee#/#...f...#/#B.Ff.F.#/#########|13.8|1", "#########/#...#...#/#.H.e...#/#aaa#####/#...f...#/#.T.#...#/#bbb#####/#I..#...#/#BII#..F#/#ccc#ddd#/#...#...#/#..B#*..#/#########|13.8|1", "#########/#...d...#/#F..dF..#/#aaa#bbb#/#...#...#/#.T*eBH.#/#ccc#####/#I..f...#/#III#...#/#########|13.8|1", "#########/#...#...#/#IIId...#/#aaa#bbb#/#...e...#/#.T.e.H.#/#ccc#####/#...f...#/#.F.#.BB#/#########|13.8|1", "#########/#III#...#/#B*I#*..#/#aaa#bbb#/#...e...#/#..Te...#/#ccc#ddd#/#...#.I.#/#H.FfIII#/#########|13.8|1", "#########/#...e...#/#IIIe.B.#/#aaa#bbb#/#...#...#/#..T#H..#/#ccc#ddd#/#...#.II#/#.F.fFBI#/#########|13.8|1", "#########/#...#...#/#H..#...#/#aaa#bbb#/#...#...#/#*T.e..*#/#ccc#ddd#/#I..f...#/#BIIfF.B#/#########|13.8|1", "#########/#...#...#/#..H#..F#/#aaa#bbb#/#...e...#/#..T#...#/#ccc#####/#II.f...#/#IIIf..B#/#ddd#####/#...#...#/#.B.#...#/#########|13.8|1", "#########/#...#...#/#I.I#...#/#aaa#bbb#/#...e...#/#*.Te*.B#/#ccc#ddd#/#...f...#/#F.Bf.H.#/#########|13.8|1", "#########/#...#I..#/#.B.#BII#/#aaa#bbb#/#...e...#/#...#..T#/#ccc#ddd#/#...#...#/#...fFH.#/#########|13.8|1", "#########/#...#...#/#.B.#.T.#/#aaa#bbb#/#...#...#/#FH.#...#/#ccc#ddd#/#.*.#II.#/#.*.#III#/#########|13.9|2", "#########/#...#...#/#B..#.FF#/#aaa#####/#...dII.#/#...#III#/#bbb#ccc#/#...#...#/#T..#*H.#/#########|13.9|2", "#########/#...#...#/#T..#BF.#/#aaa#bbb#/#...#...#/#...#B.H#/#ccc#ddd#/#...#...#/#III#III#/#########|13.9|2", "#########/#...d...#/#.T.d..H#/#aaa#####/#...#III#/#.*.#IBI#/#bbb#ccc#/#...#...#/#.II#..F#/#########|13.9|2", "#########/#...#...#/#HF.#B..#/#aaa#bbb#/#...#...#/#...#...#/#ccc#ddd#/#.I.e...#/#I*IeT.B#/#########|14|2", "#########/#...e...#/#F..#.HB#/#aaa#bbb#/#...#...#/#...#.F.#/#ccc#ddd#/#.I.#...#/#III#*.T#/#########|14|2", "#########/#...#..F#/#B*.e..H#/#aaa#bbb#/#...#...#/#...#...#/#ccc#ddd#/#...#..I#/#T..#II*#/#########|14|2", "#########/#...e...#/#B..eF..#/#aaa#bbb#/#...#...#/#...#*..#/#ccc#ddd#/#...#..I#/#T*H#III#/#########|14|2", "#########/#...#.II#/#F..#III#/#aaa#bbb#/#...e...#/#.*.#..B#/#ccc#ddd#/#...#...#/#IHI#T..#/#########|14|2", "#########/#I.I#...#/#IIBe...#/#aaa#####/#...#...#/#.T.#...#/#bbb#ccc#/#...#...#/#H..#...#/#ddd#####/#III#...#/#II*fF..#/#########|14.6|1", "#########/#...e...#/#...eBF.#/#aaa#bbb#/#...#...#/#III#..T#/#ccc#ddd#/#...fII.#/#.H.f*II#/#########|14.6|1", "#########/#...#..I#/#...#I.B#/#####aaa#/#...#...#/#F..e..H#/#####bbb#/#...f...#/#...#.TB#/#ccc#ddd#/#...#...#/#F..#III#/#########|14.6|1", "#########/#I..#...#/#IIIeF..#/#aaa#bbb#/#...#...#/#..H#.T*#/#ccc#ddd#/#...f...#/#.B.fII.#/#########|14.6|1", "#########/#...#...#/#*..#...#/#aaa#####/#I.Ie...#/#IIIe.H.#/#bbb#ccc#/#...fII.#/#.T.fIII#/#ddd#####/#...#...#/#F..#..B#/#########|14.6|1", "#########/#..F#B..#/#II*#H..#/#aaa#####/#...d..I#/#...#FII#/#bbb#ccc#/#...#...#/#T*.e..B#/#########|14.7|2", "#########/#...#...#/#.F.#.BB#/#aaa#bbb#/#...e...#/#III#...#/#ccc#ddd#/#.I.#...#/#III#H.T#/#########|14.7|2", "#########/#...#...#/#T..d..B#/#aaa#bbb#/#...e...#/#B*.e.FH#/#ccc#####/#.I.#...#/#I*I#I.I#/#########|14.7|2", "#########/#...d...#/#...d..H#/#########/#...#...#/#...#*T.#/#####aaa#/#...#...#/#F..#*..#/#bbb#ccc#/#...eI..#/#IIIeBII#/#########|14.7|2", "#########/#III#...#/#III#.F.#/#aaa#bbb#/#...e...#/#...eB..#/#ccc#ddd#/#...#...#/#..T#H..#/#########|14.7|2", "#########/#...#...#/#..T#F..#/#aaa#####/#...d.I.#/#...#III#/#bbb#ccc#/#.IIeB..#/#III#B.H#/#########|14.7|2", "#########/#III#I.I#/#IIB#III#/#aaa#bbb#/#...#...#/#.F.#.*.#/#ccc#ddd#/#...#...#/#H..e..T#/#########|14.7|2", "#########/#III#...#/#III#...#/#aaa#bbb#/#...#...#/#...e..B#/#ccc#ddd#/#...#..H#/#T..#..F#/#########|14.7|2", "#########/#...#...#/#HB.dBT*#/#aaa#bbb#/#I..e...#/#IIF#...#/#####ccc#/#...#I.I#/#...#III#/#########|14.7|2", "#########/#...#...#/#IIFdIII#/#aaa#bbb#/#...e...#/#H.B#...#/#####ccc#/#...#...#/#...#T..#/#########|14.7|2", "#########/#.F.#...#/#.BBd...#/#aaa#####/#...#.I.#/#...#I*I#/#bbb#ccc#/#...e...#/#.T.#.H.#/#########|14.7|2", "#########/#...#.II#/#.H.dIII#/#####aaa#/#I.I#...#/#III#...#/#bbb#ccc#/#...#...#/#.FBe..T#/#########|14.7|2", "#########/#F..#...#/#H*.#.T.#/#aaa#bbb#/#.II#...#/#III#.B.#/#ccc#ddd#/#...eI.I#/#...eIII#/#########|14.7|2", "#########/#..B#..F#/#T.B#..H#/#aaa#bbb#/#...e...#/#...e*II#/#ccc#ddd#/#..I#...#/#III#...#/#########|14.7|2", "#########/#I..#...#/#III#.H.#/#aaa#bbb#/#...#I..#/#...#BIF#/#ccc#ddd#/#...e...#/#T..e...#/#########|14.7|2", "#########/#...d.II#/#.F.dIBI#/#####aaa#/#...#...#/#.B.#..*#/#bbb#ccc#/#...#...#/#*HFe.T.#/#########|14.7|2", "#########/#...#...#/#...#.II#/#####aaa#/#...#...#/#B..d.II#/#bbb#ccc#/#F..e...#/#B.HeT..#/#########|14.7|2", "#########/#...#I.I#/#*..#III#/#aaa#bbb#/#.B.#...#/#BHF#...#/#ccc#ddd#/#...e...#/#...#T..#/#########|14.7|2", "#########/#...d...#/#T..#B..#/#aaa#bbb#/#...#H..#/#B.*#F..#/#ccc#####/#II.#...#/#I*Ie...#/#########|14.7|2", "#########/#...#...#/#..B#III#/#aaa#bbb#/#...e...#/#.B.e...#/#ccc#ddd#/#...#...#/#HF.#..T#/#########|14.7|2", "#########/#.T.d...#/#.B.dH..#/#aaa#####/#...#.II#/#...#I*I#/#bbb#ccc#/#.IIe...#/#IIIe.F.#/#########|14.7|2", "#########/#...#.II#/#..T#II*#/#aaa#bbb#/#...#...#/#B..#B.F#/#ccc#ddd#/#II.#...#/#IIIe..H#/#########|14.7|2", "#########/#...#...#/#...#.T.#/#aaa#bbb#/#...#...#/#...#..B#/#####ccc#/#III#...#/#*II#III#/#ddd#eee#/#...#...#/#...#.HF#/#########|14.7|2", "#########/#...#...#/#B..dI.I#/#aaa#bbb#/#...#...#/#...#H..#/#ccc#####/#...e...#/#T.FeIBI#/#########|14.7|2", "#########/#...#...#/#TB.#...#/#aaa#####/#...d.B.#/#.*.dHF.#/#bbb#ccc#/#IIIe...#/#I*I#IFI#/#########|14.7|2", "#########/#...#.II#/#..TeIBI#/#aaa#bbb#/#...#...#/#*..#F..#/#ccc#ddd#/#...#...#/#III#B.H#/#########|14.7|2", "#########/#I.I#...#/#IIIdF..#/#aaa#####/#...#III#/#...#IIB#/#bbb#ccc#/#...e...#/#T..#..H#/#########|14.7|2", "#########/#.I.#...#/#I*I#.F.#/#aaa#bbb#/#...e...#/#..B#F..#/#ccc#ddd#/#...#...#/#T..#IHI#/#########|14.7|2", "#########/#...#...#/#...eFII#/#aaa#bbb#/#...#...#/#..B#...#/#ccc#ddd#/#...#...#/#..H#..T#/#########|14.7|2", "#########/#...e...#/#..B#.II#/#aaa#bbb#/#...#...#/#..F#...#/#ccc#ddd#/#...#...#/#H..#.T.#/#########|14.7|2", "#########/#...#...#/#.B.#H.F#/#aaa#bbb#/#...#I..#/#...#BII#/#ccc#ddd#/#...e...#/#.T.e.*.#/#########|14.7|2", "#########/#..H#...#/#F.*dBII#/#aaa#bbb#/#...#...#/#II.#...#/#####ccc#/#...e...#/#...#*T.#/#########|14.7|2", "#########/#I.I#...#/#III#..H#/#aaa#bbb#/#...#...#/#...#..F#/#ccc#ddd#/#...eIII#/#.T.eIIB#/#########|14.7|2", "#########/#...e...#/#*.TeHB.#/#aaa#bbb#/#...#...#/#...#.F.#/#ccc#ddd#/#III#..I#/#*II#I.B#/#########|14.7|2", "#########/#...e...#/#..TeF..#/#aaa#bbb#/#...#...#/#...#...#/#ccc#ddd#/#...fI..#/#BIIfIIH#/#########|15|2", "#########/#...#...#/#.F.e..T#/#aaa#bbb#/#...f...#/#B*.#...#/#ccc#ddd#/#B..#I..#/#HII#III#/#########|15|2", "#########/#...e...#/#*B*#..H#/#aaa#bbb#/#...#...#/#F..#II.#/#ccc#ddd#/#...fI..#/#.TF#III#/#########|15|2", "#########/#I.I#...#/#III#.BH#/#aaa#bbb#/#...e...#/#...#...#/#ccc#ddd#/#...f.F.#/#.T.#.FB#/#########|15|2", "#########/#...#...#/#..F#B.T#/#aaa#bbb#/#...#...#/#.H.e...#/#ccc#ddd#/#I..f...#/#*BIfIII#/#########|15|2", "#########/#IIIe...#/#IBIe.FH#/#aaa#bbb#/#...#...#/#..B#...#/#ccc#ddd#/#...fI..#/#T..#*II#/#########|15|2", "#########/#...#...#/#B..#IIH#/#aaa#bbb#/#...e...#/#.F.e...#/#ccc#ddd#/#...#II.#/#T..fBII#/#########|15|2", "#########/#...e.F.#/#.T.#.H.#/#aaa#bbb#/#...f...#/#...#...#/#ccc#ddd#/#II.#III#/#I*I#B*I#/#########|15|2", "#########/#...#I.I#/#IIIeIIB#/#aaa#bbb#/#...f..*#/#...#..*#/#ccc#ddd#/#...#...#/#T..#FFH#/#########|15|2", "#########/#...#...#/#.F.#...#/#aaa#####/#...#..F#/#.B.#.HB#/#bbb#ccc#/#...#...#/#..*f...#/#ddd#eee#/#...#.I.#/#.T.#III#/#########|15|2", "#########/#...#...#/#...#III#/#aaa#bbb#/#...#...#/#HF.#...#/#ccc#ddd#/#...f...#/#.*.#T..#/#eee#####/#I.I#...#/#IIB#...#/#########|15|2", "#########/#...e...#/#IFI#H..#/#aaa#bbb#/#...#...#/#...#...#/#ccc#ddd#/#..Tf..I#/#*.BfIII#/#########|15|2", "#########/#...#...#/#..T#F..#/#aaa#bbb#/#...#...#/#.BB#III#/#ccc#ddd#/#.I.#...#/#III#.H.#/#########|15.5|2", "#########/#...#...#/#T..#...#/#aaa#bbb#/#...#II.#/#B*.eIII#/#ccc#ddd#/#...f...#/#IIF#H..#/#########|15.6|2", "#########/#I..#.I.#/#BII#I*I#/#aaa#bbb#/#...e...#/#.H.#...#/#ccc#ddd#/#...f...#/#FB*#T..#/#########|15.6|2", "#########/#..*#...#/#..BeT..#/#aaa#bbb#/#...f...#/#H.Bf...#/#ccc#ddd#/#...#I.I#/#..F#III#/#########|15.6|2", "#########/#..BeI.I#/#.FHeIII#/#aaa#bbb#/#...#...#/#...#...#/#ccc#ddd#/#...fT..#/#...#B..#/#########|15.6|2", "#########/#..B#...#/#..He.T.#/#aaa#bbb#/#...f...#/#I.I#F..#/#ccc#ddd#/#...#...#/#.F.#.II#/#########|15.6|2", "#########/#...e...#/#IIIe...#/#aaa#####/#...#...#/#...#...#/#bbb#####/#B..f...#/#H.T#F..#/#ccc#ddd#/#...#...#/#...#...#/#########|15.6|2", "#########/#...#...#/#.BF#T..#/#aaa#bbb#/#...f...#/#.H*f...#/#ccc#ddd#/#...#I.I#/#...#III#/#####eee#/#...#...#/#II.#...#/#########|15.6|2", "#########/#...#...#/#T..#...#/#aaa#bbb#/#...#.*.#/#..*#FBF#/#ccc#ddd#/#I.I#...#/#III#...#/#eee#####/#...f...#/#..H#..B#/#########|15.6|2", "#########/#...#...#/#...eB..#/#####aaa#/#...f...#/#.B.f...#/#bbb#ccc#/#.I.#...#/#III#T..#/#ddd#####/#...#...#/#.H.#..F#/#########|15.6|2", "#########/#.I.#.I.#/#III#III#/#####aaa#/#.F.#.H.#/#.*.#B*B#/#bbb#ccc#/#...f...#/#...#...#/#ddd#eee#/#...#...#/#...#..T#/#########|15.6|2", "#########/#...#...#/#..HeB..#/#aaa#bbb#/#I..f...#/#BII#.**#/#ccc#ddd#/#I..#...#/#III#T.F#/#########|15.6|2", "#########/#...#...#/#III#B..#/#aaa#bbb#/#...e...#/#.F.#...#/#ccc#ddd#/#..Bf...#/#..HfT..#/#########|15.6|2", "#########/#...e...#/#...#T..#/#aaa#bbb#/#...#...#/#H.F#...#/#ccc#ddd#/#...fIII#/#IFI#IIB#/#########|15.6|2", "#########/#III#...#/#I*I#...#/#aaa#bbb#/#...#...#/#H.T#.B.#/#ccc#ddd#/#...#...#/#...#..F#/#eee#####/#...#...#/#.IIf...#/#########|15.6|2", "#########/#...e...#/#...e..T#/#aaa#bbb#/#...#...#/#..Bf...#/#ccc#ddd#/#...#I..#/#.FH#III#/#########|15.6|2", "#########/#...#...#/#I.I#H..#/#aaa#bbb#/#...e...#/#...eB.F#/#ccc#ddd#/#..Bf.I.#/#T.F#III#/#########|15.6|2", "#########/#...#...#/#.T.#F..#/#aaa#bbb#/#...e...#/#..BeF.H#/#ccc#ddd#/#.IIf..I#/#IIBfIII#/#########|15.6|2", "#########/#I.I#...#/#IIIdTB.#/#aaa#bbb#/#...e...#/#.BHe...#/#####ccc#/#...fI..#/#.*F#III#/#########|15.6|2", "#########/#T..e...#/#B..#..*#/#aaa#bbb#/#...#...#/#...#B.*#/#ccc#ddd#/#I..fH..#/#IIIfF..#/#########|15.6|2", "#########/#...d...#/#...#...#/#########/#..Ie...#/#IIBe...#/#aaa#####/#...#...#/#...#IIF#/#bbb#ccc#/#...f...#/#.T.#H..#/#########|15.6|2", "#########/#..*dIII#/#..B#III#/#aaa#bbb#/#...e...#/#...#H..#/#ccc#####/#...f...#/#.BTf..F#/#########|15.6|2", "#########/#...d...#/#.F.#III#/#####aaa#/#...e...#/#III#...#/#bbb#ccc#/#...f...#/#H..#T.B#/#########|15.6|2", "#########/#I..e...#/#III#...#/#aaa#bbb#/#...f..H#/#.*Bf..F#/#ccc#ddd#/#...#I..#/#.T.#*II#/#########|15.6|2", "#########/#...#...#/#..H#..B#/#aaa#bbb#/#.II#...#/#I*I#F.*#/#ccc#####/#...#...#/#...#...#/#ddd#eee#/#...#...#/#.T.f.BF#/#########|15.6|2", "#########/#I.Id...#/#III#...#/#aaa#####/#...e...#/#...#BF.#/#bbb#ccc#/#...f...#/#T..#H.F#/#########|15.6|2", "#########/#...#.I.#/#.FB#III#/#aaa#bbb#/#...e...#/#*..#F..#/#ccc#ddd#/#...#...#/#.HT#...#/#########/#...f...#/#...#...#/#########|15.6|2", "#########/#...dH..#/#..T#F.B#/#aaa#bbb#/#...#...#/#...eIII#/#ccc#####/#...f...#/#IIIf...#/#########|15.6|2", "#########/#...#...#/#.II#.T.#/#aaa#bbb#/#.B.e...#/#HF.#...#/#ccc#ddd#/#...#..I#/#...fIII#/#########|15.6|2", "#########/#...e...#/#F..e..B#/#aaa#bbb#/#..I#...#/#IIIf...#/#####ccc#/#...#...#/#...#.BT#/#ddd#####/#...#...#/#H..#...#/#########|15.6|2", "#########/#...#...#/#HF.#..T#/#aaa#bbb#/#I.Ie...#/#IIIe...#/#ccc#ddd#/#...fI..#/#...#BII#/#########|15.6|2", "#########/#...#I..#/#F.B#III#/#aaa#bbb#/#...e...#/#..He...#/#ccc#ddd#/#...fTB.#/#..*f*F.#/#########|15.6|2", "#########/#...e...#/#III#F..#/#aaa#bbb#/#...f...#/#..*#HB.#/#ccc#ddd#/#...#II.#/#T..#BII#/#########|15.6|2", "#########/#...e...#/#T..e...#/#aaa#bbb#/#...#...#/#...#*.B#/#ccc#####/#...f...#/#III#..F#/#ddd#####/#...#...#/#..H#.FB#/#########|15.6|2", "#########/#...e...#/#IIIeT*B#/#aaa#bbb#/#...#...#/#F.B#...#/#ccc#ddd#/#...f...#/#HF.fIII#/#########|15.6|2", "#########/#...e...#/#..TeF..#/#aaa#bbb#/#...#...#/#B..#.H.#/#ccc#ddd#/#II.f...#/#III#III#/#########|15.6|2", "#########/#...#...#/#II.#...#/#aaa#bbb#/#...#...#/#...eH..#/#ccc#ddd#/#...#..B#/#.TFfII*#/#########|15.6|2", "#########/#...#.I.#/#..H#IBF#/#aaa#bbb#/#IIIe...#/#I*I#...#/#ccc#ddd#/#...f...#/#..BfT*.#/#########|15.6|2", "#########/#.I.e...#/#IIIeT..#/#aaa#bbb#/#...#...#/#.F.#.B.#/#ccc#ddd#/#...#II.#/#F*HfI*I#/#########|15.6|2", "#########/#...e...#/#...eBT.#/#aaa#bbb#/#...f...#/#.II#...#/#ccc#ddd#/#...#...#/#BFH#III#/#########|15.6|2", "#########/#..Ie...#/#IIBe..H#/#aaa#bbb#/#...f...#/#...#..F#/#ccc#ddd#/#...#II.#/#.T.#III#/#########|15.6|2", "#########/#.I.#...#/#III#..B#/#aaa#bbb#/#...e...#/#...e..H#/#ccc#ddd#/#...#...#/#.T.fF.F#/#########|15.6|2", "#########/#...e...#/#.T.#.F.#/#aaa#bbb#/#...#...#/#...#..H#/#ccc#ddd#/#III#II.#/#BIIfIII#/#########|15.6|2", "#########/#...f...#/#.FB#...#/#aaa#####/#...#...#/#III#..H#/#bbb#ccc#/#...#...#/#...#.*.#/#ddd#eee#/#...#...#/#..T#...#/#########|15.6|2", "#########/#...#.II#/#.T.eIII#/#aaa#bbb#/#...#...#/#...f..F#/#ccc#ddd#/#.II#...#/#III#BH.#/#########|15.6|2", "#########/#IIIe...#/#*IBe*.F#/#aaa#bbb#/#...fB..#/#...fHF.#/#ccc#ddd#/#...#...#/#..T#...#/#########|15.6|2", "#########/#...#...#/#..Be.*.#/#aaa#bbb#/#...#I.I#/#.F.#III#/#ccc#ddd#/#...f...#/#.BTfH..#/#########|15.6|2", "#########/#...#...#/#..H#B..#/#aaa#####/#...#...#/#...#.T.#/#####bbb#/#...e...#/#..Be...#/#ccc#ddd#/#...f..I#/#..F#III#/#########|15.6|2", "#########/#...#...#/#B.Te.BH#/#aaa#bbb#/#...#...#/#...#.F.#/#ccc#ddd#/#...f...#/#IIIf...#/#########|15.6|2", "#########/#III#B..#/#III#F.*#/#aaa#bbb#/#...#..H#/#...e..*#/#ccc#ddd#/#...f...#/#..T#...#/#########|15.6|2", "#########/#...#...#/#IIIe.II#/#aaa#bbb#/#...f...#/#...#F.H#/#ccc#ddd#/#...#...#/#T..#B.B#/#########|15.6|2", "#########/#B..#...#/#FB.#.T.#/#aaa#bbb#/#...e...#/#...e...#/#ccc#ddd#/#...f.I.#/#..H#III#/#########|15.6|2", "#########/#...#.I.#/#I.IeIII#/#aaa#bbb#/#...#..H#/#.B.fF.B#/#ccc#ddd#/#...#...#/#..T#.*.#/#########|15.6|2", "#########/#...#...#/#.T.d.FH#/#aaa#bbb#/#...eIII#/#...#BII#/#ccc#####/#..If...#/#.IBf..F#/#########|15.6|2", "#########/#...#...#/#IIFe...#/#aaa#bbb#/#...fI..#/#...fIII#/#ccc#ddd#/#...#...#/#.TB#.H.#/#########|15.6|2", "#########/#...e...#/#B*.#..H#/#aaa#bbb#/#...#...#/#...#.F.#/#ccc#ddd#/#...f.II#/#TF.#II*#/#########|15.6|2", "#########/#...#...#/#.F.eB.T#/#aaa#bbb#/#...#...#/#..Hf...#/#ccc#ddd#/#I..#...#/#III#III#/#########|15.6|2", "#########/#.IIeIII#/#III#BII#/#aaa#bbb#/#...f...#/#H.*f...#/#ccc#ddd#/#...#...#/#.F.#B.T#/#########|15.6|2", "#########/#...#...#/#..Te..F#/#aaa#bbb#/#...#...#/#...fHB.#/#ccc#ddd#/#...#.II#/#III#IIB#/#########|15.6|2", "#########/#...e...#/#*..eF.B#/#aaa#bbb#/#.I.#...#/#III#...#/#ccc#ddd#/#...f...#/#F.B#.HT#/#########|15.6|2", "#########/#...e...#/#..T#*H.#/#aaa#bbb#/#...#...#/#.B.f..F#/#ccc#ddd#/#...#I.I#/#III#BII#/#########|15.6|2", "#########/#...#...#/#.HBeFII#/#aaa#bbb#/#...f...#/#II.#...#/#ccc#ddd#/#...#...#/#*..#.T.#/#########|15.6|2", "#########/#...e...#/#.T.#.F.#/#aaa#bbb#/#...#...#/#*..#H..#/#ccc#ddd#/#I..f.II#/#III#IBI#/#########|15.6|2", "#########/#...#...#/#H..#..F#/#aaa#####/#IIIe...#/#IIIeB.F#/#bbb#ccc#/#...f...#/#...#...#/#ddd#####/#...#...#/#T.B#...#/#########|15.6|2", "#########/#...#.I.#/#...#III#/#aaa#bbb#/#...#...#/#H..#...#/#ccc#ddd#/#...#.B.#/#F..e.T.#/#########/#...#...#/#.F.#...#/#########|15.7|2", "#########/#.II#...#/#III#*..#/#aaa#bbb#/#...#.I.#/#...#IBI#/#ccc#####/#...#...#/#..TeF..#/#ddd#####/#...#...#/#H..#B..#/#########|15.7|2", "#########/#...#...#/#..B#TB.#/#aaa#bbb#/#...#...#/#H.F#...#/#ccc#ddd#/#...#..I#/#IIIeI**#/#########|16.2|2", "#########/#...#...#/#III#..B#/#aaa#bbb#/#...f..H#/#B..#F.*#/#ccc#ddd#/#...#...#/#..T#...#/#####eee#/#...#.I.#/#...#III#/#########|16.5|2", "#########/#...#I.I#/#..H#III#/#aaa#bbb#/#...e...#/#IIIe.B.#/#ccc#ddd#/#...f...#/#F..#T..#/#########|16.9|2", "#########/#...#...#/#T..eH..#/#aaa#bbb#/#...#...#/#..*#III#/#ccc#ddd#/#III#...#/#BIIfBF.#/#########|16.9|2", "#########/#I..#...#/#III#.B.#/#aaa#bbb#/#...e...#/#..Fe...#/#ccc#ddd#/#...f.T.#/#.IIfHB.#/#########|16.9|2", "#########/#...#I.I#/#...#BII#/#aaa#bbb#/#...e...#/#...e...#/#####ccc#/#...#...#/#...#.T.#/#####ddd#/#.I.f...#/#IIIfFH.#/#########|16.9|2", "#########/#...#...#/#...#.FH#/#####aaa#/#...e...#/#BII#..T#/#####bbb#/#...#...#/#B..#.*.#/#ccc#ddd#/#...f...#/#...#I.I#/#########|16.9|2", "#########/#...#II.#/#B*.#III#/#####aaa#/#...e...#/#.*.e...#/#bbb#ccc#/#...f...#/#...#.T.#/#####ddd#/#...#...#/#.F.#H.F#/#########|16.9|2", "#########/#...e...#/#..H#.F.#/#aaa#####/#...#...#/#.T.#...#/#bbb#ccc#/#...f...#/#B..f..*#/#ddd#####/#.I.#...#/#I*I#.F.#/#########|16.9|2", "#########/#...e...#/#..T#H.B#/#aaa#bbb#/#...fI..#/#..*#BII#/#ccc#ddd#/#I..#...#/#*II#.F.#/#########|16.9|2", "#########/#...eII.#/#F..eIII#/#aaa#bbb#/#IB.f...#/#*HI#.*.#/#ccc#ddd#/#...#...#/#...#T..#/#########|16.9|2", "#########/#...#...#/#B..eI.I#/#aaa#bbb#/#...#...#/#F.B#...#/#ccc#ddd#/#...f...#/#H.FfT..#/#########|16.9|2", "#########/#...#III#/#.TBeI*I#/#aaa#bbb#/#...#...#/#...fBF.#/#ccc#ddd#/#I.I#...#/#III#H..#/#########|16.9|2", "#########/#...#...#/#.H.#III#/#aaa#bbb#/#II.#...#/#IIIe.F.#/#ccc#####/#...#...#/#...f.B.#/#ddd#####/#...#...#/#T.*#...#/#########|16.9|2", "#########/#IIIe...#/#BII#..H#/#aaa#bbb#/#...#...#/#...fFII#/#ccc#ddd#/#...#...#/#.T.#..F#/#########|16.9|2", "#########/#...#.II#/#T..#III#/#aaa#bbb#/#...e..B#/#...#..H#/#ccc#ddd#/#III#...#/#BIIfF..#/#########|16.9|2", "#########/#F..#I..#/#H..eIIT#/#aaa#bbb#/#.IIf...#/#IIIfBB.#/#ccc#ddd#/#...#...#/#...#*..#/#########|17.8|2", "#########/#...#...#/#F..#B..#/#####aaa#/#...#...#/#...#..F#/#bbb#ccc#/#...#...#/#..H#...#/#ddd#eee#/#III#...#/#III#T..#/#########|18|3", "#########/#...#...#/#*..#.FT#/#####aaa#/#...#...#/#.B.#.*.#/#bbb#ccc#/#...#...#/#FH.#...#/#ddd#eee#/#...#...#/#...#I.I#/#########|18|3", "#########/#...#...#/#B..#*F.#/#aaa#####/#...e...#/#...#...#/#bbb#####/#...#..I#/#...#III#/#ccc#ddd#/#.II#...#/#TBI#..H#/#########|18|3", "#########/#...#...#/#I.I#...#/#aaa#####/#...#.II#/#...#III#/#bbb#ccc#/#...#H..#/#.B.#F..#/#ddd#####/#...#...#/#..Te...#/#########|18|3", "#########/#...#...#/#..T#..B#/#aaa#bbb#/#...#...#/#...#...#/#ccc#ddd#/#...#I.F#/#...#IIH#/#eee#####/#...f...#/#I.If...#/#########|18.2|3", "#########/#I.I#...#/#III#F..#/#aaa#####/#...#B..#/#...f*.F#/#bbb#ccc#/#...#...#/#...#...#/#ddd#eee#/#...#...#/#..T#H..#/#########|18.2|3", "#########/#III#...#/#BII#.B.#/#####aaa#/#.II#...#/#III#...#/#bbb#ccc#/#...f...#/#...f...#/#ddd#eee#/#...#...#/#H..#.TF#/#########|18.2|3", "#########/#...#...#/#B..#..H#/#aaa#bbb#/#...#II.#/#...fI*I#/#ccc#ddd#/#...#...#/#..F#...#/#eee#####/#...#...#/#T*F#..B#/#########|18.8|3", "#########/#...#...#/#B*.#...#/#aaa#bbb#/#...#...#/#..H#F..#/#ccc#ddd#/#...#III#/#...#III#/#eee#####/#...f...#/#T..#...#/#########|18.8|3", "#########/#.II#I.I#/#III#III#/#aaa#bbb#/#...#...#/#..Hf...#/#####ccc#/#...#...#/#..F#B.B#/#ddd#eee#/#...#...#/#...#.T.#/#########|18.8|3", "#########/#...f...#/#III#..B#/#aaa#####/#...#F..#/#..B#*H.#/#bbb#ccc#/#...#...#/#...#..F#/#ddd#eee#/#...#.I.#/#.T.#III#/#########|18.8|3", "#########/#...e.F.#/#.B.#*B.#/#aaa#bbb#/#...#...#/#.H.#...#/#####ccc#/#I..f...#/#IIIf...#/#####ddd#/#...#...#/#.*.#.T.#/#########|18.8|3", "#########/#...#...#/#...eT.B#/#####aaa#/#...#...#/#.H.#*..#/#####bbb#/#...#...#/#I.I#.B.#/#ccc#ddd#/#...#..I#/#F..fIII#/#########|18.8|3", "#########/#...#I.I#/#...#BII#/#aaa#bbb#/#...e.II#/#F..eIII#/#ccc#ddd#/#...#...#/#..Tf.H*#/#########|18.8|3", "#########/#...eII.#/#...#III#/#aaa#bbb#/#...fIII#/#BT.fII*#/#ccc#ddd#/#...#...#/#*..#.FH#/#########|18.8|3", "#########/#...#...#/#...e.TB#/#####aaa#/#...f...#/#F*.f*..#/#bbb#ccc#/#.II#...#/#III#...#/#####ddd#/#...#..I#/#H..#IIB#/#########|18.8|3", "#########/#...#III#/#H*T#IBI#/#aaa#bbb#/#...e..I#/#...eIII#/#ccc#ddd#/#...#...#/#...f..F#/#########|19|3", "#########/#...d...#/#III#...#/#aaa#bbb#/#II.e...#/#IIIe.H.#/#####ccc#/#...#.F.#/#B..#TF.#/#########|19|3", "#########/#.II#...#/#III#.BF#/#aaa#bbb#/#...#...#/#...#F*H#/#ccc#ddd#/#...e...#/#II.eT..#/#########|19.2|3", "#########/#...dI.I#/#*HT#III#/#aaa#bbb#/#...eI..#/#B..eIII#/#ccc#####/#...f...#/#F..f.B*#/#########|19.7|3", "#########/#...#...#/#.F.#..B#/#aaa#bbb#/#...#...#/#...#*..#/#ccc#ddd#/#.II#...#/#I*I#...#/#eee#fff#/#...#...#/#.H.#..T#/#########|19.7|3", "#########/#...#*..#/#..H#BII#/#aaa#bbb#/#...#...#/#...#...#/#ccc#ddd#/#II.#...#/#III#...#/#eee#fff#/#...#...#/#.F.#*.T#/#########|19.7|3", "#########/#...#I.I#/#F.H#BII#/#aaa#bbb#/#...eII.#/#...eIII#/#ccc#ddd#/#...#...#/#T.B#...#/#########|19.7|3", "#########/#...d.II#/#..TdIII#/#aaa#bbb#/#...eI.I#/#...eBII#/#ccc#####/#..Bf...#/#.HFf...#/#########|20.2|3", "#########/#...#II.#/#.*B#III#/#aaa#bbb#/#...e...#/#..F#.B.#/#ccc#ddd#/#...f...#/#H.Tf*II#/#########|21.1|3", "#########/#.I.#...#/#III#H.B#/#aaa#####/#...d...#/#...d.B.#/#bbb#####/#I.Ie...#/#IIIe...#/#####ccc#/#...f...#/#..*#T.F#/#########|22|4", "#########/#H..#III#/#B..#II*#/#aaa#bbb#/#...#...#/#..TeB..#/#ccc#ddd#/#...f...#/#F..fIII#/#########|22.7|4", "#########/#..I#...#/#III#.B.#/#aaa#bbb#/#...e...#/#...eT.H#/#ccc#ddd#/#.I.f...#/#IIIf.F.#/#########|23.3|4", "#########/#...#I..#/#H.T#III#/#aaa#bbb#/#...e...#/#.B.e...#/#ccc#ddd#/#...f...#/#F..f.II#/#########|24.4|5"];
+const R_EMOJI = '"Segoe UI Emoji","Apple Color Emoji","Noto Color Emoji",sans-serif', R_TICK = 120;
+let RG=null, rafId=0;
+
+// 10 уровней дня: с каждым днём и с каждым номером сложнее
+function rescueLevel(k){
+  const n=RESCUE_POOL.length, dayIdx=Math.min(20,Math.max(0,dayNum()-S.startDay)), rnd=mulberry32(dayNum()*7919+k*131+3);
+  const p=Math.min(0.97, 0.03*dayIdx + 0.055*k);
+  const idx=Math.max(0,Math.min(n-1,Math.round(p*(n-1)+(rnd()-.5)*n*0.06)));
+  const [r,d,m]=RESCUE_POOL[idx].split('|'); let rows=r.split('/'); if(rnd()<0.5) rows=RS.mirror(rows);
+  return {rows,m:+m,d:+d};
+}
+const rescueCur = () => { let n=0; while(n<10 && S.rescue.done[n]) n++; return n; };
+
+function renderRescue(){
+  ensureDay();
+  const cur=rescueCur(), doneN=S.rescue.done.filter(Boolean).length, step=84, top=210, H=top+10*step+30;
+  const X=[50,28,68,30,70,32,66,36,62,50], ny=k=>top+(9-k)*step+30;
+  let d=''; for(let k=1;k<10;k++){ const a=[X[k-1],ny(k-1)], b=[X[k],ny(k)], m=(a[1]+b[1])/2; d+=` M${a[0]},${a[1]} C${a[0]},${m} ${b[0]},${m} ${b[0]},${b[1]}`; }
+  let h=`<div class="rHead"><b class="t">🚑 Спаси людей</b>Новые уровни через <b class="cd">${fmtHMS(msToMidnight())}</b>
+    <small>Спасено сегодня: ${doneN}/10 · за все 10 — бонус 💵 50</small></div>
+    <div class="rmap" style="height:${H}px">
+      <svg viewBox="0 0 100 ${H}" preserveAspectRatio="none" style="width:100%;height:${H}px"><path d="${d}" fill="none" stroke="rgba(255,255,255,.7)" stroke-width="4" stroke-dasharray="10 9" stroke-linecap="round" vector-effect="non-scaling-stroke"/></svg>
+      <div class="rvillain"><div class="rbubble">Никто не уйдёт с урока!</div><div class="rteacher">👩‍🏫</div><i class="rpointer"></i></div>`;
+  for(let k=0;k<10;k++){
+    const done=!!S.rescue.done[k], isCur=k===cur, lock=k>cur;
+    h+=`<button class="rnode ${done?'done':''} ${isCur?'cur':''} ${lock?'lock':''}" data-k="${k}" style="left:${X[k]}%;top:${ny(k)}px">${lock?'🔒':k+1}${done?`<span class="st">${'⭐'.repeat(S.rescue.stars[k]||1)}</span>`:''}</button>`;
+  }
+  if(cur<10) h+=`<div class="rme" style="left:${X[cur]}%;top:${ny(cur)-40}px">${heroEmoji()}</div>`;
+  h+='</div>';
+  const sc=$('#rescueScroll'); sc.innerHTML=h;
+  sc.querySelectorAll('.rnode').forEach(b=>b.onclick=()=>{ const k=+b.dataset.k; if(k>rescueCur()){ toast('🔒 Сначала спаси предыдущих'); sfx.bad(); return; } sfx.tap(); startRescue(k); });
+  const nd=sc.querySelector(`.rnode[data-k="${Math.min(cur,9)}"]`), mp=sc.querySelector('.rmap'); if(nd&&mp) sc.scrollTop=Math.max(0,mp.offsetTop+nd.offsetTop-sc.clientHeight*0.5);
+}
+
+function startRescue(k){
+  closeModal(); ensureDay();
+  const lv=rescueLevel(k), friends=['🧒','👶','🧑'];
+  RG={k,m:lv.m,sim:RS.create(lv.rows),pulls:0,over:false,paused:false,quiet:0,acc:0,last:performance.now(),ghosts:[],pulling:[],starsGot:0};
+  let fi=0; RG.sim.ents.forEach(e=>{ if(e.t==='F') e.emoji=friends[(fi++)%friends.length]; });
+  $('#rTitle').textContent=`Спасение · уровень ${k+1}/10`; $('#rSub').textContent='ходов: 0';
+  showView('rescue'); sizeRescue(); cancelAnimationFrame(rafId); rafId=requestAnimationFrame(rescueFrame);
+}
+function sizeRescue(){
+  if(!RG) return;
+  const box=$('#rbox'), cv=$('#rcv'), bw=box.clientWidth-8, bh=box.clientHeight-8; if(bw<50||bh<50) return;
+  const s=RG.sim, cs=Math.max(12,Math.floor(Math.min(bw/s.W,bh/s.H))), dpr=window.devicePixelRatio||1;
+  RG.cell=cs; RG.cv=cv; RG.dpr=dpr; RG.w=bw; RG.h=bh; RG.ox=Math.floor((bw-cs*s.W)/2); RG.oy=Math.floor((bh-cs*s.H)/2);
+  cv.width=Math.round(bw*dpr); cv.height=Math.round(bh*dpr); cv.style.width=bw+'px'; cv.style.height=bh+'px';
+}
+function rescueFrame(now){
+  if(!RG || !$('#rescue').classList.contains('active')) return;
+  const dt=Math.min(100,now-RG.last); RG.last=now;
+  if(!RG.paused){ RG.acc+=dt; while(RG.acc>=R_TICK){ RG.acc-=R_TICK; rescueStep(); if(!RG) return; } }
+  drawRescue(now,dt); rafId=requestAnimationFrame(rescueFrame);
+}
+function rcPos(gx,gy){ const a=document.getElementById('app').getBoundingClientRect(), r=RG.cv.getBoundingClientRect(); return {x:r.left-a.left+RG.ox+(gx+.5)*RG.cell, y:r.top-a.top+RG.oy+(gy+.5)*RG.cell}; }
+function rescueStep(){
+  const s=RG.sim; if(RG.over) return;
+  const ch=RS.tick(s); RG.quiet=ch?0:RG.quiet+1;
+  s.events.splice(0).forEach(ev=>{
+    if(ev.k==='dead'){
+      const e=ev.e; RG.ghosts.push({x:e.x,y:e.y,t0:performance.now(),t:e.t});
+      const p=rcPos(e.x,e.y);
+      if(e.t==='T'){ floatText('Училка повержена!',p.x,p.y,'#ffe36b',26); const ar=document.getElementById('app').getBoundingClientRect(); burst({getBoundingClientRect:()=>({left:ar.left+p.x-1,top:ar.top+p.y-1,width:2,height:2})},{n:16,dist:60}); sfx.ok(4); }
+      else sfx.bad();
+    } else if(ev.k==='star'){ RG.starsGot++; const p=rcPos(ev.e.x,ev.e.y); floatText('+⭐',p.x,p.y,'#ffe36b',24); sfx.coin(); }
+  });
+  if(s.heroDead||s.fDead>0){ RG.over=true; const why=s.heroDead?'hero':'friend'; setTimeout(()=>rescueLose(why),900); return; }
+  if(s.tDead && RG.quiet>=4){ RG.over=true; setTimeout(rescueWin,500); return; }
+  if(!s.tDead && RG.quiet>=8 && s.pins.every(p=>p.pulled)){ RG.over=true; setTimeout(()=>rescueLose('stuck'),500); }
+}
+function drawPin(x,p,cs,alpha,slide,now){
+  const horiz=p.cells.length===1 || p.cells.every(c=>c[1]===p.cells[0][1]);
+  const x0=Math.min.apply(null,p.cells.map(c=>c[0])), y0=Math.min.apply(null,p.cells.map(c=>c[1])), len=p.cells.length, th=cs*0.3;
+  let bx,by,bw,bh,rx,ry;
+  if(horiz){ bx=x0*cs-slide*(len+1)*cs; by=y0*cs+cs/2-th/2; bw=len*cs; bh=th; rx=bx; ry=by+th/2; }
+  else { bx=x0*cs+cs/2-th/2; by=y0*cs-slide*(len+1)*cs; bw=th; bh=len*cs; rx=bx+th/2; ry=by; }
+  x.save(); x.globalAlpha=alpha;
+  const g=horiz?x.createLinearGradient(0,by,0,by+bh):x.createLinearGradient(bx,0,bx+bw,0);
+  g.addColorStop(0,'#ffe27a'); g.addColorStop(.5,'#ffc233'); g.addColorStop(1,'#c98a12');
+  x.shadowColor='rgba(0,0,0,.45)'; x.shadowBlur=cs*.15; x.shadowOffsetY=cs*.05;
+  x.fillStyle=g; x.beginPath(); x.roundRect?x.roundRect(bx,by,bw,bh,th/2):x.rect(bx,by,bw,bh); x.fill();
+  x.shadowColor='transparent'; x.strokeStyle='#ffd24d'; x.lineWidth=cs*0.1;
+  const r=cs*0.3*(1+0.05*Math.sin(now/260)); x.beginPath(); x.arc(rx,ry,r,0,Math.PI*2); x.stroke();
+  x.strokeStyle='rgba(120,70,0,.5)'; x.lineWidth=cs*0.03; x.beginPath(); x.arc(rx,ry,r+cs*.05,0,Math.PI*2); x.stroke();
+  x.restore();
+}
+function drawRescue(now,dt){
+  const s=RG.sim, cs=RG.cell, x=RG.cv.getContext('2d'), dpr=RG.dpr, W=s.W, H=s.H;
+  x.setTransform(dpr,0,0,dpr,0,0); x.clearRect(0,0,RG.w,RG.h);
+  x.save(); x.translate(RG.ox,RG.oy);
+  const bg=x.createLinearGradient(0,0,0,H*cs); bg.addColorStop(0,'#24385a'); bg.addColorStop(1,'#15202f');
+  x.fillStyle=bg; x.fillRect(0,0,W*cs,H*cs);
+  const edge=Math.max(2,cs*.07);
+  for(let yy=0;yy<H;yy++) for(let xx=0;xx<W;xx++){
+    const c=s.g[yy][xx], px=xx*cs, py=yy*cs;
+    if(c===RS.WALL){
+      x.fillStyle=(xx+yy)%2?'#4a6592':'#44608c'; x.fillRect(px,py,cs,cs);
+      x.fillStyle='rgba(255,255,255,.15)'; x.fillRect(px,py,cs,edge);
+      x.fillStyle='rgba(0,0,0,.3)'; x.fillRect(px,py+cs-edge,cs,edge);
+      x.strokeStyle='rgba(0,0,0,.28)'; x.lineWidth=1; x.strokeRect(px+.5,py+.5,cs-1,cs-1);
+    } else if(c===RS.INK){
+      x.fillStyle='#d4223f'; x.fillRect(px,py,cs,cs+0.5);
+      if(!(yy>0 && s.g[yy-1][xx]===RS.INK)){ x.fillStyle='#ff6a80'; x.fillRect(px,py+Math.sin(now/240+xx*1.7)*cs*.04,cs,cs*.2); }
+      x.fillStyle='rgba(255,255,255,.14)'; x.beginPath(); x.arc(px+cs*(.3+.4*((xx*7+yy*3)%5)/5),py+cs*.55,cs*.09,0,7); x.fill();
+    }
+  }
+  s.pins.forEach(p=>{ if(!p.pulled) drawPin(x,p,cs,1,0,now); });
+  RG.pulling=RG.pulling.filter(a=>now-a.t0<340);
+  RG.pulling.forEach(a=>{ const k=(now-a.t0)/340; drawPin(x,a.p,cs,1-k,k,now); });
+  const k=1-Math.exp(-dt/60);
+  x.textAlign='center'; x.textBaseline='middle';
+  s.ents.forEach(e=>{
+    if(!e.alive) return;
+    e.px+=(e.x-e.px)*k; e.py+=(e.y-e.py)*k;
+    const cx=(e.px+.5)*cs, cy=(e.py+.5)*cs;
+    x.fillStyle='rgba(0,0,0,.28)'; x.beginPath(); x.ellipse(cx,cy+cs*.42,cs*.3,cs*.07,0,0,7); x.fill();
+    let em, sz=cs*.8;
+    if(e.t==='H') em=heroEmoji(); else if(e.t==='F') em=e.emoji||'🧒'; else if(e.t==='T') em='👩‍🏫'; else if(e.t==='B'){ em='📚'; sz=cs*.76; } else { em='⭐'; sz=cs*(.62+.06*Math.sin(now/200)); }
+    x.font=`${Math.floor(sz)}px ${R_EMOJI}`; x.fillStyle='#fff';
+    x.fillText(em,cx,cy+cs*.04);
+    if(e.t==='T'){ x.strokeStyle='#e0a65a'; x.lineWidth=cs*.07; x.lineCap='round'; x.beginPath(); x.moveTo(cx+cs*.2,cy+cs*.08); x.lineTo(cx+cs*.78,cy-cs*.34); x.stroke(); x.fillStyle='#ff3b4f'; x.beginPath(); x.arc(cx+cs*.78,cy-cs*.34,cs*.06,0,7); x.fill(); }
+    if(e.t==='H'){ x.fillStyle='#7be86a'; x.font=`${Math.floor(cs*.3)}px sans-serif`; x.fillText('▼',cx,cy-cs*.58+Math.sin(now/200)*cs*.04); }
+  });
+  RG.ghosts=RG.ghosts.filter(g=>now-g.t0<1300);
+  RG.ghosts.forEach(g=>{ const a=(now-g.t0)/1300; x.globalAlpha=1-a; x.font=`${Math.floor(cs*.8)}px ${R_EMOJI}`; x.fillText('😵',(g.x+.5)*cs,(g.y+.5)*cs-a*cs*.8); if(g.t==='T') x.fillText('💫',(g.x+.5)*cs,(g.y+.5)*cs-cs*.6-a*cs*.8); x.globalAlpha=1; });
+  x.restore();
+}
+function rescueTap(ev){
+  if(!RG||RG.over||RG.paused) return;
+  const r=RG.cv.getBoundingClientRect(), px=ev.clientX-r.left-RG.ox, py=ev.clientY-r.top-RG.oy, cs=RG.cell;
+  let best=-1, bd=1e9;
+  RG.sim.pins.forEach((p,id)=>{
+    if(p.pulled) return;
+    const horiz=p.cells.length===1 || p.cells.every(c=>c[1]===p.cells[0][1]);
+    const x0=Math.min.apply(null,p.cells.map(c=>c[0])), y0=Math.min.apply(null,p.cells.map(c=>c[1]));
+    p.cells.forEach(c=>{ const dx=Math.max(c[0]*cs-px,0,px-(c[0]+1)*cs), dy=Math.max(c[1]*cs-py,0,py-(c[1]+1)*cs), d=Math.hypot(dx,dy); if(d<bd){ bd=d; best=id; } });
+    const rx=horiz?x0*cs:(x0+.5)*cs, ry=horiz?(y0+.5)*cs:y0*cs, dr=Math.hypot(px-rx,py-ry)-cs*.2; if(dr<bd){ bd=dr; best=id; }
+  });
+  if(best>=0 && bd<=cs*0.45) pullPin(best);
+}
+function pullPin(id){
+  const s=RG.sim, p=s.pins[id]; if(!p||p.pulled) return;
+  RS.pull(s,id); RG.pulls++; RG.quiet=0; RG.pulling.push({p,t0:performance.now()});
+  $('#rSub').textContent='ходов: '+RG.pulls; sfx.tap(); beep(300,.12,'square',.07); vibe(18);
+}
+function rescueWin(){
+  if(!RG) return;
+  const k=RG.k, first=!S.rescue.done[k], stars=RG.pulls<=RG.m?3:RG.pulls<=RG.m+2?2:1;
+  const coins=first?8+k*2+stars*3+RG.starsGot*2:3, xp=first?12+k*2:4;
+  if(first){ S.rescue.done[k]=true; S.stats.rescued=(S.stats.rescued||0)+1; }
+  S.rescue.stars[k]=Math.max(S.rescue.stars[k]||0,stars);
+  S.coins+=coins; const ups=gainXp(xp);
+  let bonus=0; if(S.rescue.done.filter(Boolean).length>=10 && !S.rescue.bonus){ S.rescue.bonus=true; bonus=50; S.coins+=bonus; }
+  save(); sfx.win(); vibe([80,40,80,40,160]); if(first) track('rescue');
+  const grade=['','3','4','5'][stars], gtxt=['','Спасены!','Отлично!','Мастерски!'][stars];
+  const next=k<9;
+  modal({board:true,title:'Друзья спасены!',
+    body:`<div class="gradeRow"><div class="grade">${grade}</div><div class="gradeTxt">${gtxt}<small>ходов: ${RG.pulls} (лучше — ${RG.m})</small></div></div>
+      <div class="starsRow">${[1,2,3].map(n=>`<span class="${n<=stars?'on':''}" style="animation-delay:${n*.18}s">${n<=stars?'★':'☆'}</span>`).join('')}</div>
+      <div class="reward"><div class="rw">💵 +<b data-n="${coins}">0</b></div><div class="rw">✨ +<b data-n="${xp}">0</b></div></div>
+      ${bonus?`<div class="lvlup">🎉 Все 10 спасены! Бонус +${bonus} 💵</div>`:''}
+      ${ups?`<div class="lvlup">🎖 Новый уровень игрока: <b>${S.plvl}</b><br>Бонус +${25*ups} 💵</div>`:''}
+      ${!next?'<p>На сегодня все друзья спасены. Завтра в 00:00 по Москве — новые!</p>':''}`,
+    buttons:[ ...(next?[{text:'Дальше ▶',fn:()=>startRescue(k+1)}]:[]), {text:'🚑 К карте спасения',cls:next?'blue':'',fn:leaveRescue} ]});
+  updateTop();
+  setTimeout(()=>{ $$('.mcard [data-n]').forEach(el=>countUp(el,+el.dataset.n)); $$('.mcard .starsRow span.on').forEach((el,i)=>setTimeout(()=>{ burst(el,{n:16,dist:58,size:9}); beep(880+i*220,.14,'triangle',.1); },i*190+420)); const g=$('.mcard .grade'); if(g) setTimeout(()=>burst(g,{n:14,dist:52,size:8,colors:['#ff8d8d','#ffd1d1','#fff']}),700); },250);
+}
+function rescueLose(why){
+  if(!RG) return;
+  sfx.lose(); vibe(200);
+  const k=RG.k, txt={hero:'Тебя залило чернилами или придавило книгами!',friend:'Пострадал друг, а так нельзя!',stuck:'Училка осталась на уроке. Нужно её победить!'}[why];
+  modal({board:true,title:why==='stuck'?'Урок не окончен':'Поставили двойку!',
+    body:`<div class="gradeRow"><div class="grade bad">2</div><div class="gradeTxt">Не сдавайся!<small>подумай, в каком порядке тянуть</small></div></div><p>${txt}</p>`,
+    buttons:[{text:'🔄 Ещё раз',cls:'orange',fn:()=>startRescue(k)},{text:'🚑 К карте спасения',cls:'gray',fn:leaveRescue}]});
+}
+function pauseRescue(){
+  if(!RG||RG.over||$('#modal').classList.contains('show')) return;
+  RG.paused=true;
+  modal({icon:'⏸',title:'Пауза',buttons:[
+    {text:'▶ Продолжить',fn:()=>{ if(RG){ RG.paused=false; RG.last=performance.now(); } }},
+    {text:'🔄 Начать заново',cls:'blue',fn:()=>startRescue(RG.k)},
+    {text:'🚑 К карте спасения',cls:'gray',fn:leaveRescue}]});
+}
+function leaveRescue(){ RG=null; closeModal(); showView('main'); showTab('rescue'); updateTop(); }
+
+// каждую секунду: таймеры до 00:00 МСК, смена дня
+function clockTick(){
+  const k=dayKey();
+  if(clockTick.day!==k){
+    const first=clockTick.day===undefined; clockTick.day=k; ensureDay();
+    if(!first && $('#main').classList.contains('active')){ const t=($('.tab.active')||{}).id||''; if(/rescue|daily|quests/.test(t)) showTab(t.replace('tab-','')); updateTop(); toast('🌅 Наступил новый день! Задания обновились'); }
+  }
+  $$('.cd').forEach(e=>e.textContent=fmtHMS(msToMidnight()));
 }
 
 /* ---------- клавиатура компьютера ---------- */
@@ -1117,6 +1671,7 @@ const CODE2RU={KeyQ:'Й',KeyW:'Ц',KeyE:'У',KeyR:'К',KeyT:'Е',KeyY:'Н',KeyU:
   KeyA:'Ф',KeyS:'Ы',KeyD:'В',KeyF:'А',KeyG:'П',KeyH:'Р',KeyJ:'О',KeyK:'Л',KeyL:'Д',Semicolon:'Ж',Quote:'Э',
   KeyZ:'Я',KeyX:'Ч',KeyC:'С',KeyV:'М',KeyB:'И',KeyN:'Т',KeyM:'Ь',Comma:'Б',Period:'Ю',Backquote:'Е'};
 document.addEventListener('keydown',e=>{
+  if($('#rescue').classList.contains('active')){ if(e.key==='Escape') pauseRescue(); return; }
   if(!$('#game').classList.contains('active')) return;
   if(e.target.tagName==='INPUT') return;
   if(e.key==='Escape'){pauseGame();return;}
@@ -1129,10 +1684,15 @@ document.addEventListener('keydown',e=>{
 
 /* ---------- запуск ---------- */
 function enterMain(){
-  showView('main'); showTab('map'); updateTop();
+  if(!S.name||!S.gender){ showView('main'); showTab('map'); askName(true); return; }
+  showView('main'); showTab('map'); updateTop(); ensureDay();
   // незаконченный уровень — сразу возвращаем в него, на то же место
-  const sv=loadGame();
-  if(sv && typeof sv.idx==='number' && sv.idx<=curLevel() && !S.levels[sv.idx]) startLevel(sv.idx);
+  const a=loadGame(), b=loadGame(true); let pick=null;
+  if(b && b.dayKey!==dayKey()){ clearGame(true); }
+  if(a && typeof a.idx==='number' && a.idx>=0 && a.idx<=curLevel() && !S.levels[a.idx]) pick={k:'n',sv:a};
+  const bb=loadGame(true);
+  if(bb && bb.dayKey===dayKey() && !S.dly.done && (!pick || (bb.t||0)>(a.t||0))) pick={k:'d',sv:bb};
+  if(pick){ if(pick.k==='n') startLevel(pick.sv.idx); else startDaily(); }
 }
 // сохраняем всё при сворачивании, закрытии вкладки и перезагрузке
 function saveAll(){ save(); saveGame(); }
@@ -1140,15 +1700,19 @@ document.addEventListener('visibilitychange',()=>{ if(document.hidden) saveAll()
 window.addEventListener('pagehide',saveAll);
 window.addEventListener('beforeunload',saveAll);
 $('#creditName').textContent=CREATOR;
-$('#playBtn').onclick=()=>{ sfx.tap(); if(!S.name){ showView('main'); showTab('map'); askName(true); } else enterMain(); };
+$('#playBtn').onclick=()=>{ sfx.tap(); enterMain(); };
 $('#gearBtn').onclick=openSettings;
 $('#topProf').onclick=()=>showTab('prof');
-$('#giftBtn').onclick=openGift;
 $$('#nav [data-tab]').forEach(b=>b.onclick=()=>{sfx.tap();showTab(b.dataset.tab)});
 $('#pauseBtn').onclick=pauseGame;
 $('#hintBtn').onclick=useHint;
 $('#modal').addEventListener('click',e=>{ if(e.target.id==='modal' && $('#mx')) closeModal(); });
-window.addEventListener('resize',()=>{ if($('#game').classList.contains('active')&&G) buildPad()||refresh(); else if($('#tab-map').classList.contains('active')&&$('#main').classList.contains('active')) renderMap(); });
+window.addEventListener('resize',()=>{ if($('#rescue').classList.contains('active')&&RG){ sizeRescue(); return; } if($('#game').classList.contains('active')&&G) buildPad()||refresh(); else if($('#tab-map').classList.contains('active')&&$('#main').classList.contains('active')) renderMap(); });
+$('#globeBtn').onclick=()=>{ sfx.tap(); showTab('globe'); };
+$('#rPause').onclick=pauseRescue;
+$('#rRestart').onclick=()=>{ if(RG) startRescue(RG.k); };
+$('#rcv').addEventListener('pointerdown',rescueTap);
+ensureDay(); clockTick(); setInterval(clockTick,1000);
 updateTop();
 // ---- анимированная заставка ----
 (function buildSplash(){
@@ -1180,7 +1744,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 }
 // возобновить незавершённую игру после перезагрузки страницы
-(function(){ const sv=loadGame(); if(sv && S.name){ $('#playBtn').textContent='▶ Продолжить'; } })();
+(function(){ const sv=loadGame()||loadGame(true); if(sv && S.name){ $('#playBtn').textContent='▶ Продолжить'; } })();
 </script>
 </body>
 </html>
